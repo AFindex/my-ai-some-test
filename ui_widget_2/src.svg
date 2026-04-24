@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+<defs>
+
+  <linearGradient id="grad-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#171717"/>
+    <stop offset="50%" stop-color="#1f1f1f"/>
+    <stop offset="100%" stop-color="#2b2b2b"/>
+  </linearGradient>
+  <linearGradient id="grad-red" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#c10000"/>
+    <stop offset="60%" stop-color="#bf0000"/>
+    <stop offset="100%" stop-color="#d60000"/>
+  </linearGradient>
+  <linearGradient id="grad-gray" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#595959"/>
+    <stop offset="60%" stop-color="#636363"/>
+    <stop offset="100%" stop-color="#777777"/>
+  </linearGradient>
+  <linearGradient id="grad-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#0f0f0f"/>
+    <stop offset="65%" stop-color="#121212"/>
+    <stop offset="100%" stop-color="#1a1a1a"/>
+  </linearGradient>
+  <style>
+    .cn {
+      font-family: "Microsoft YaHei", "SimHei", sans-serif;
+    }
+    .en, .filename {
+      font-family: "Bahnschrift", "Arial Narrow", Arial, sans-serif;
+    }
+    .title, .label, .small {
+      font-family: "Microsoft YaHei", "SimHei", sans-serif;
+    }
+    .filename {
+      font-size: 12px;
+      fill: #303030;
+    }
+  </style>
+
+</defs>
+<rect x="0" y="0" width="1536" height="1024" fill="#fefefe"/>
+<g id="section-1-full-example">
+<text x="26" y="35" class="title" font-size="17" font-weight="700" fill="#111111">完整效果参考</text>
+<g id="full-tab-selected">
+<polygon points="41,52 184,52 184,152 41,152" fill="url(#grad-red)" stroke="#b40000" stroke-width="0.6"/>
+<polygon points="121.08,52 184,52 184,138 152.54,152 111.07,152" fill="#ffffff" opacity="0.045"/>
+<polygon points="166,151 182,151 177,139" fill="#ffffff" opacity="0.09"/>
+</g>
+<g id="full-tab-complete">
+<polygon points="184,52 330,52 330,152 184,152" fill="url(#grad-dark)" stroke="#3a3a3a" stroke-width="0.6"/>
+<polygon points="265.76,52 330,52 330,138 297.88,152 255.54,152" fill="#ffffff" opacity="0.055"/>
+<polygon points="312,151 328,151 323,139" fill="#ffffff" opacity="0.09"/>
+</g>
+<g id="full-tab-incomplete">
+<polygon points="330,52 476,52 476,152 330,152" fill="url(#grad-dark)" stroke="#3a3a3a" stroke-width="0.6"/>
+<polygon points="411.76,52 476,52 476,138 443.88,152 401.54,152" fill="#ffffff" opacity="0.055"/>
+<polygon points="458,151 474,151 469,139" fill="#ffffff" opacity="0.09"/>
+</g>
+<g id="full-tab-ongoing">
+<polygon points="476,52 611,52 650,152 476,152" fill="url(#grad-dark)" stroke="#3a3a3a" stroke-width="0.6"/>
+<polygon points="567.59,52 646.1,52 650,138 611.72,152 561.26,152" fill="#ffffff" opacity="0.055"/>
+<polygon points="630.5,118 644.15,150 646,148 628,148" fill="#ffffff" opacity="0.08"/>
+<polygon points="632,151 648,151 637.15,139" fill="#ffffff" opacity="0.09"/>
+</g>
+<line x1="184" y1="53" x2="184" y2="152" stroke="#d8d8d8" stroke-width="1" opacity="0.7"/>
+<line x1="330" y1="53" x2="330" y2="152" stroke="#d8d8d8" stroke-width="1" opacity="0.7"/>
+<line x1="476" y1="53" x2="476" y2="152" stroke="#d8d8d8" stroke-width="1" opacity="0.7"/>
+<g id="full-bottom-bar">
+<polygon points="36,153 650,153 658,172 36,172" fill="url(#grad-bar)"/>
+<polygon points="471.4,153 655.6,153 658,169.15 546.04,172 421.64,172" fill="#ffffff" opacity="0.03"/>
+</g>
+<path id="full-arrow" d="M 93 167 L 132 167 L 112.5 195 Z M 112.5 189.96 L 125.7 172.46 L 99.3 172.46 Z" fill="#c30000" fill-rule="evenodd"/>
+<text x="112.5" y="102" class="cn" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">全部</text>
+<text x="112.5" y="128" class="en" font-size="14.5" font-weight="500" fill="#ffffff" text-anchor="middle" letter-spacing="0.3">ALL</text>
+<text x="257" y="102" class="cn" font-size="25.5" font-weight="700" fill="#c7c7c7" text-anchor="middle">已完成</text>
+<text x="257" y="128" class="en" font-size="13.5" font-weight="500" fill="#8e8e8e" text-anchor="middle" letter-spacing="0.3">COMPLETE</text>
+<text x="403" y="102" class="cn" font-size="25.5" font-weight="700" fill="#c5c5c5" text-anchor="middle">未完成</text>
+<text x="403" y="128" class="en" font-size="13.5" font-weight="500" fill="#8f8f8f" text-anchor="middle" letter-spacing="0.3">INCOMPLETE</text>
+<text x="561" y="102" class="cn" font-size="25.5" font-weight="700" fill="#c7c7c7" text-anchor="middle">进行中</text>
+<text x="561" y="128" class="en" font-size="13.5" font-weight="500" fill="#909090" text-anchor="middle" letter-spacing="0.3">ONGOING</text>
+</g>
+<g id="section-1-breakdown">
+<text x="729" y="35" class="title" font-size="17" font-weight="700" fill="#111111">一、整体拆分</text>
+<g id="break-tab-1">
+<polygon points="751,52 893,52 893,145 751,145" fill="url(#grad-dark)" stroke="#3a3a3a" stroke-width="0.6"/>
+<polygon points="830.52,52 893,52 893,131.98 861.76,145 820.58,145" fill="#ffffff" opacity="0.055"/>
+<polygon points="875,144 891,144 886,132" fill="#ffffff" opacity="0.09"/>
+</g>
+<g id="break-tab-2">
+<polygon points="894,52 1035,52 1035,145 894,145" fill="url(#grad-dark)" stroke="#3a3a3a" stroke-width="0.6"/>
+<polygon points="972.96,52 1035,52 1035,131.98 1003.98,145 963.09,145" fill="#ffffff" opacity="0.055"/>
+<polygon points="1017,144 1033,144 1028,132" fill="#ffffff" opacity="0.09"/>
+</g>
+<g id="break-tab-3">
+<polygon points="1036,52 1178,52 1178,145 1036,145" fill="url(#grad-dark)" stroke="#3a3a3a" stroke-width="0.6"/>
+<polygon points="1115.52,52 1178,52 1178,131.98 1146.76,145 1105.58,145" fill="#ffffff" opacity="0.055"/>
+<polygon points="1160,144 1176,144 1171,132" fill="#ffffff" opacity="0.09"/>
+</g>
+<g id="break-tab-4">
+<polygon points="1179,52 1306,52 1340,145 1179,145" fill="url(#grad-dark)" stroke="#3a3a3a" stroke-width="0.6"/>
+<polygon points="1264.06,52 1336.6,52 1340,131.98 1304.58,145 1257.89,145" fill="#ffffff" opacity="0.055"/>
+<polygon points="1323,113.38 1334.9,143.14 1336,141 1318,141" fill="#ffffff" opacity="0.08"/>
+<polygon points="1322,144 1338,144 1327.9,132" fill="#ffffff" opacity="0.09"/>
+</g>
+<line x1="893" y1="53" x2="893" y2="145" stroke="#d8d8d8" stroke-width="1" opacity="0.7"/>
+<line x1="1036" y1="53" x2="1036" y2="145" stroke="#d8d8d8" stroke-width="1" opacity="0.7"/>
+<line x1="1178" y1="53" x2="1178" y2="145" stroke="#d8d8d8" stroke-width="1" opacity="0.7"/>
+<g id="break-bottom-bar">
+<polygon points="734,165 1343,165 1351,187 734,187" fill="url(#grad-bar)"/>
+<polygon points="1165.9,165 1348.6,165 1351,183.7 1239.94,187 1116.54,187" fill="#ffffff" opacity="0.03"/>
+</g>
+<path id="break-arrow" d="M 772 202 L 810 202 L 791 229 Z M 791 223.96 L 803.7 207.46 L 778.3 207.46 Z" fill="#c30000" fill-rule="evenodd"/>
+<text x="1381" y="107" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">背景条（分4段）</text>
+<text x="1381" y="181" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">底部横条</text>
+<text x="1381" y="228" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">选中指示箭头</text>
+</g>
+<g id="section-2-single-tab">
+<text x="27" y="296" class="title" font-size="17" font-weight="700" fill="#111111">二、单个Tab拆分</text>
+<text x="181" y="296" class="small" font-size="12" fill="#555555" text-anchor="start">（以默认状态为例）</text>
+<text x="33" y="357" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">默认状态</text>
+<text x="33" y="469" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">选中状态</text>
+<text x="33" y="581" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">禁用状态</text>
+<g id="sample-default">
+<polygon points="124,314 235,314 235,388 124,388" fill="url(#grad-dark)" stroke="#3a3a3a" stroke-width="0.6"/>
+<polygon points="186.16,314 235,314 235,377.64 210.58,388 178.39,388" fill="#ffffff" opacity="0.055"/>
+<polygon points="217,387 233,387 228,375" fill="#ffffff" opacity="0.09"/>
+</g>
+<text x="179.5" y="353" class="cn" font-size="24" font-weight="700" fill="#d1d1d1" text-anchor="middle">已完成</text>
+<text x="179.5" y="379" class="en" font-size="12.5" font-weight="500" fill="#8d8d8d" text-anchor="middle" letter-spacing="0.3">COMPLETE</text>
+<g id="sample-selected">
+<polygon points="124,431 235,431 235,505 124,505" fill="url(#grad-red)" stroke="#b40000" stroke-width="0.6"/>
+<polygon points="186.16,431 235,431 235,494.64 210.58,505 178.39,505" fill="#ffffff" opacity="0.045"/>
+<polygon points="217,504 233,504 228,492" fill="#ffffff" opacity="0.09"/>
+</g>
+<text x="179.5" y="470" class="cn" font-size="23.5" font-weight="700" fill="#ffffff" text-anchor="middle">全部</text>
+<text x="179.5" y="496" class="en" font-size="12.5" font-weight="500" fill="#ffffff" text-anchor="middle" letter-spacing="0.3">ALL</text>
+<g id="sample-disabled">
+<polygon points="124,541 235,541 235,615 124,615" fill="url(#grad-gray)" stroke="#6c6c6c" stroke-width="0.6"/>
+<polygon points="186.16,541 235,541 235,604.64 210.58,615 178.39,615" fill="#ffffff" opacity="0.05"/>
+<polygon points="217,614 233,614 228,602" fill="#ffffff" opacity="0.09"/>
+</g>
+<text x="179.5" y="580" class="cn" font-size="22.5" font-weight="700" fill="#d8d8d8" text-anchor="middle">未完成</text>
+<text x="179.5" y="606" class="en" font-size="12.5" font-weight="500" fill="#a9a9a9" text-anchor="middle" letter-spacing="0.3">INCOMPLETE</text>
+<text x="282" y="358" class="en" font-size="28" font-weight="600" fill="#1f1f1f" text-anchor="middle" letter-spacing="0.25">=</text>
+<text x="468" y="358" class="en" font-size="24" font-weight="600" fill="#1f1f1f" text-anchor="middle" letter-spacing="0.25">+</text>
+<text x="625" y="358" class="en" font-size="24" font-weight="600" fill="#1f1f1f" text-anchor="middle" letter-spacing="0.25">+</text>
+<text x="282" y="473" class="en" font-size="28" font-weight="600" fill="#1f1f1f" text-anchor="middle" letter-spacing="0.25">=</text>
+<text x="468" y="473" class="en" font-size="24" font-weight="600" fill="#1f1f1f" text-anchor="middle" letter-spacing="0.25">+</text>
+<text x="625" y="473" class="en" font-size="24" font-weight="600" fill="#1f1f1f" text-anchor="middle" letter-spacing="0.25">+</text>
+<text x="282" y="585" class="en" font-size="28" font-weight="600" fill="#1f1f1f" text-anchor="middle" letter-spacing="0.25">=</text>
+<text x="468" y="585" class="en" font-size="24" font-weight="600" fill="#1f1f1f" text-anchor="middle" letter-spacing="0.25">+</text>
+<text x="625" y="585" class="en" font-size="24" font-weight="600" fill="#1f1f1f" text-anchor="middle" letter-spacing="0.25">+</text>
+<g id="part-bg-default">
+<polygon points="329,316 418,316 436,380 329,380" fill="url(#grad-dark)" stroke="#3a3a3a" stroke-width="0.6"/>
+<polygon points="386.22,316 434.2,316 436,371.04 412.46,380 381.43,380" fill="#ffffff" opacity="0.055"/>
+<polygon points="427,358.24 433.3,378.72 432,376 414,376" fill="#ffffff" opacity="0.08"/>
+<polygon points="418,379 434,379 426.3,367" fill="#ffffff" opacity="0.09"/>
+</g>
+<g id="part-bg-selected">
+<polygon points="335,434 421,434 439,498 335,498" fill="url(#grad-red)" stroke="#b40000" stroke-width="0.6"/>
+<polygon points="390.54,434 437.2,434 439,489.04 416.12,498 385.96,498" fill="#ffffff" opacity="0.045"/>
+<polygon points="430,476.24 436.3,496.72 435,494 417,494" fill="#ffffff" opacity="0.08"/>
+<polygon points="421,497 437,497 429.3,485" fill="#ffffff" opacity="0.09"/>
+</g>
+<g id="part-bg-disabled">
+<polygon points="330,543 418,543 436,607 330,607" fill="url(#grad-gray)" stroke="#6c6c6c" stroke-width="0.6"/>
+<polygon points="386.66,543 434.2,543 436,598.04 412.68,607 381.94,607" fill="#ffffff" opacity="0.05"/>
+<polygon points="427,585.24 433.3,605.72 432,603 414,603" fill="#ffffff" opacity="0.08"/>
+<polygon points="418,606 434,606 426.3,594" fill="#ffffff" opacity="0.09"/>
+</g>
+<text x="348" y="403" class="small" font-size="12" fill="#303030" text-anchor="start">底板（默认）</text>
+<text x="348" y="521" class="small" font-size="12" fill="#303030" text-anchor="start">底板（选中）</text>
+<text x="348" y="629" class="small" font-size="12" fill="#303030" text-anchor="start">底板（禁用）</text>
+<text x="548" y="359" class="cn" font-size="25" font-weight="700" fill="#111111" text-anchor="middle">已完成</text>
+<text x="539" y="472" class="cn" font-size="24.5" font-weight="700" fill="#111111" text-anchor="middle">全部</text>
+<text x="548" y="583" class="cn" font-size="24.5" font-weight="700" fill="#8a8a8a" text-anchor="middle">未完成</text>
+<text x="505" y="403" class="small" font-size="12" fill="#303030" text-anchor="start">主文本（默认）</text>
+<text x="505" y="521" class="small" font-size="12" fill="#303030" text-anchor="start">主文本（选中）</text>
+<text x="505" y="629" class="small" font-size="12" fill="#303030" text-anchor="start">主文本（禁用）</text>
+<text x="703" y="359" class="en" font-size="18" font-weight="500" fill="#303030" text-anchor="middle" letter-spacing="0.25">COMPLETE</text>
+<text x="703" y="472" class="en" font-size="18" font-weight="500" fill="#303030" text-anchor="middle" letter-spacing="0.25">ALL</text>
+<text x="703" y="583" class="en" font-size="18" font-weight="500" fill="#8a8a8a" text-anchor="middle" letter-spacing="0.25">INCOMPLETE</text>
+<text x="662" y="403" class="small" font-size="12" fill="#303030" text-anchor="start">副文本（默认）</text>
+<text x="662" y="521" class="small" font-size="12" fill="#303030" text-anchor="start">副文本（选中）</text>
+<text x="662" y="629" class="small" font-size="12" fill="#303030" text-anchor="start">副文本（禁用）</text>
+</g>
+<g id="section-3-background-states">
+<text x="959" y="296" class="title" font-size="17" font-weight="700" fill="#111111">三、各状态Tab底板</text>
+<text x="1148" y="296" class="small" font-size="12" fill="#555555" text-anchor="start">（分4段，3种状态）</text>
+<text x="989" y="330" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">Tab1（左直角）</text>
+<text x="1122" y="330" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">Tab2（中间）</text>
+<text x="1249" y="330" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">Tab3（中间）</text>
+<text x="1361" y="330" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">Tab4（右斜角）</text>
+<text x="920" y="375" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">默认</text>
+<text x="920" y="456" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">选中</text>
+<text x="920" y="539" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">禁用</text>
+<g >
+<polygon points="982,342 1086,342 1086,397 982,397" fill="url(#grad-dark)" stroke="#3a3a3a" stroke-width="0.6"/>
+<polygon points="1040.24,342 1086,342 1086,389.3 1063.12,397 1032.96,397" fill="#ffffff" opacity="0.055"/>
+<polygon points="1068,396 1084,396 1079,384" fill="#ffffff" opacity="0.09"/>
+</g>
+<g >
+<polygon points="1105,342 1214,342 1214,397 1105,397" fill="url(#grad-dark)" stroke="#3a3a3a" stroke-width="0.6"/>
+<polygon points="1166.04,342 1214,342 1214,389.3 1190.02,397 1158.41,397" fill="#ffffff" opacity="0.055"/>
+<polygon points="1196,396 1212,396 1207,384" fill="#ffffff" opacity="0.09"/>
+</g>
+<g >
+<polygon points="1233,342 1342,342 1342,397 1233,397" fill="url(#grad-dark)" stroke="#3a3a3a" stroke-width="0.6"/>
+<polygon points="1294.04,342 1342,342 1342,389.3 1318.02,397 1286.41,397" fill="#ffffff" opacity="0.055"/>
+<polygon points="1324,396 1340,396 1335,384" fill="#ffffff" opacity="0.09"/>
+</g>
+<g >
+<polygon points="1360,342 1462,342 1481,397 1360,397" fill="url(#grad-dark)" stroke="#3a3a3a" stroke-width="0.6"/>
+<polygon points="1424.91,342 1479.1,342 1481,389.3 1454.38,397 1419.29,397" fill="#ffffff" opacity="0.055"/>
+<polygon points="1471.5,378.3 1478.15,395.9 1477,393 1459,393" fill="#ffffff" opacity="0.08"/>
+<polygon points="1463,396 1479,396 1471.15,384" fill="#ffffff" opacity="0.09"/>
+</g>
+<g >
+<polygon points="982,424 1086,424 1086,479 982,479" fill="url(#grad-red)" stroke="#b40000" stroke-width="0.6"/>
+<polygon points="1040.24,424 1086,424 1086,471.3 1063.12,479 1032.96,479" fill="#ffffff" opacity="0.045"/>
+<polygon points="1068,478 1084,478 1079,466" fill="#ffffff" opacity="0.09"/>
+</g>
+<g >
+<polygon points="1105,424 1214,424 1214,479 1105,479" fill="url(#grad-red)" stroke="#b40000" stroke-width="0.6"/>
+<polygon points="1166.04,424 1214,424 1214,471.3 1190.02,479 1158.41,479" fill="#ffffff" opacity="0.045"/>
+<polygon points="1196,478 1212,478 1207,466" fill="#ffffff" opacity="0.09"/>
+</g>
+<g >
+<polygon points="1233,424 1342,424 1342,479 1233,479" fill="url(#grad-red)" stroke="#b40000" stroke-width="0.6"/>
+<polygon points="1294.04,424 1342,424 1342,471.3 1318.02,479 1286.41,479" fill="#ffffff" opacity="0.045"/>
+<polygon points="1324,478 1340,478 1335,466" fill="#ffffff" opacity="0.09"/>
+</g>
+<g >
+<polygon points="1360,424 1462,424 1481,479 1360,479" fill="url(#grad-red)" stroke="#b40000" stroke-width="0.6"/>
+<polygon points="1424.91,424 1479.1,424 1481,471.3 1454.38,479 1419.29,479" fill="#ffffff" opacity="0.045"/>
+<polygon points="1471.5,460.3 1478.15,477.9 1477,475 1459,475" fill="#ffffff" opacity="0.08"/>
+<polygon points="1463,478 1479,478 1471.15,466" fill="#ffffff" opacity="0.09"/>
+</g>
+<g >
+<polygon points="982,506 1086,506 1086,561 982,561" fill="url(#grad-gray)" stroke="#6c6c6c" stroke-width="0.6"/>
+<polygon points="1040.24,506 1086,506 1086,553.3 1063.12,561 1032.96,561" fill="#ffffff" opacity="0.05"/>
+<polygon points="1068,560 1084,560 1079,548" fill="#ffffff" opacity="0.09"/>
+</g>
+<g >
+<polygon points="1105,506 1214,506 1214,561 1105,561" fill="url(#grad-gray)" stroke="#6c6c6c" stroke-width="0.6"/>
+<polygon points="1166.04,506 1214,506 1214,553.3 1190.02,561 1158.41,561" fill="#ffffff" opacity="0.05"/>
+<polygon points="1196,560 1212,560 1207,548" fill="#ffffff" opacity="0.09"/>
+</g>
+<g >
+<polygon points="1233,506 1342,506 1342,561 1233,561" fill="url(#grad-gray)" stroke="#6c6c6c" stroke-width="0.6"/>
+<polygon points="1294.04,506 1342,506 1342,553.3 1318.02,561 1286.41,561" fill="#ffffff" opacity="0.05"/>
+<polygon points="1324,560 1340,560 1335,548" fill="#ffffff" opacity="0.09"/>
+</g>
+<g >
+<polygon points="1360,506 1462,506 1481,561 1360,561" fill="url(#grad-gray)" stroke="#6c6c6c" stroke-width="0.6"/>
+<polygon points="1424.91,506 1479.1,506 1481,553.3 1454.38,561 1419.29,561" fill="#ffffff" opacity="0.05"/>
+<polygon points="1471.5,542.3 1478.15,559.9 1477,557 1459,557" fill="#ffffff" opacity="0.08"/>
+<polygon points="1463,560 1479,560 1471.15,548" fill="#ffffff" opacity="0.09"/>
+</g>
+</g>
+<g id="section-4-bottom-bar">
+<text x="26" y="677" class="title" font-size="17" font-weight="700" fill="#111111">四、底部横条拆分</text>
+<text x="34" y="715" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">默认状态</text>
+<text x="34" y="769" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">分段切片（9切）</text>
+<g id="bar-default">
+<polygon points="118,705 692,705 696,720 118,720" fill="url(#grad-bar)"/>
+<polygon points="522.6,705 694.8,705 696,717.75 591.96,720 476.36,720" fill="#ffffff" opacity="0.03"/>
+</g>
+<polygon points="168,774 184,774 184,755 176,755" fill="#111111" id="bar-left-cap"/>
+<rect x="197" y="755" width="27" height="19" fill="#111111" id="bar-left-square"/>
+<rect x="236" y="755" width="404" height="19" fill="#111111" id="bar-mid"/>
+<polygon points="652,755 681,755 690,774 652,774" fill="#111111" id="bar-right-cap"/>
+<line x1="325" y1="704" x2="325" y2="774" stroke="#ffffff" stroke-width="1" opacity="0.7" stroke-dasharray="5 5"/>
+<line x1="400" y1="704" x2="400" y2="774" stroke="#ffffff" stroke-width="1" opacity="0.7" stroke-dasharray="5 5"/>
+<line x1="472" y1="704" x2="472" y2="774" stroke="#ffffff" stroke-width="1" opacity="0.7" stroke-dasharray="5 5"/>
+<line x1="307" y1="755" x2="307" y2="774" stroke="#ffffff" stroke-width="1" opacity="0.75" stroke-dasharray="4 4"/>
+<line x1="517" y1="755" x2="517" y2="774" stroke="#ffffff" stroke-width="1" opacity="0.75" stroke-dasharray="4 4"/>
+<line x1="559" y1="755" x2="559" y2="774" stroke="#ffffff" stroke-width="1" opacity="0.75" stroke-dasharray="4 4"/>
+<line x1="598" y1="755" x2="598" y2="774" stroke="#ffffff" stroke-width="1" opacity="0.75" stroke-dasharray="4 4"/>
+</g>
+<g id="section-5-arrow">
+<text x="731" y="677" class="title" font-size="17" font-weight="700" fill="#111111">五、选中指示箭头拆分</text>
+<text x="723" y="738" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">完整</text>
+<path id="arrow-full" d="M 769.5 718 L 810.5 718 L 790 747 Z M 790 741.96 L 804.2 723.46 L 775.8 723.46 Z" fill="#c30000" fill-rule="evenodd"/>
+<text x="846" y="737" class="en" font-size="26" font-weight="600" fill="#1f1f1f" text-anchor="middle" letter-spacing="0.25">=</text>
+<text x="881" y="704" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">箭头主体</text>
+<polygon points="885,718 931,718 908,750" fill="#c30000" id="arrow-body"/>
+<text x="964" y="737" class="en" font-size="24" font-weight="600" fill="#1f1f1f" text-anchor="middle" letter-spacing="0.25">+</text>
+<text x="1004" y="704" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">箭头内孔</text>
+<path id="arrow-hole" d="M 994 718 L 1044 718 L 1019 754 Z M 1019 748.24 L 1036.8 724.24 L 1001.2 724.24 Z" fill="#c30000" fill-rule="evenodd"/>
+</g>
+<g id="section-6-text-styles">
+<text x="1137" y="677" class="title" font-size="17" font-weight="700" fill="#111111">六、文本样式</text>
+<text x="1250" y="694" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">默认</text>
+<text x="1357" y="694" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">选中</text>
+<text x="1451" y="694" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">禁用</text>
+<text x="1148" y="738" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">主文本</text>
+<text x="1148" y="786" class="label" font-size="13" font-weight="500" fill="#1b1b1b" text-anchor="start">副文本</text>
+<text x="1265" y="741" class="cn" font-size="26" font-weight="700" fill="#2a2a2a" text-anchor="middle">全部</text>
+<text x="1365" y="741" class="cn" font-size="26" font-weight="700" fill="#d00000" text-anchor="middle">全部</text>
+<text x="1459" y="741" class="cn" font-size="26" font-weight="700" fill="#8a8a8a" text-anchor="middle">全部</text>
+<text x="1265" y="785" class="en" font-size="22" font-weight="500" fill="#444444" text-anchor="middle" letter-spacing="0.25">ALL</text>
+<text x="1365" y="785" class="en" font-size="22" font-weight="500" fill="#ff1a1a" text-anchor="middle" letter-spacing="0.25">ALL</text>
+<text x="1459" y="785" class="en" font-size="22" font-weight="500" fill="#8e8e8e" text-anchor="middle" letter-spacing="0.25">ALL</text>
+</g>
+<g id="section-7-filenames">
+<text x="26" y="834" class="title" font-size="17" font-weight="700" fill="#111111">七、切图命名建议</text>
+<text x="187" y="834" class="small" font-size="12" fill="#555555" text-anchor="start">（以Tab1为例）</text>
+<line x1="389" y1="855" x2="389" y2="900" stroke="#e0e0e0" stroke-width="1"/>
+<line x1="774" y1="855" x2="774" y2="900" stroke="#e0e0e0" stroke-width="1"/>
+<line x1="1158" y1="855" x2="1158" y2="900" stroke="#e0e0e0" stroke-width="1"/>
+<text x="50" y="865" class="filename">Tab_1_bg_default.png</text>
+<text x="50" y="881" class="filename">Tab_1_bg_selected.png</text>
+<text x="50" y="897" class="filename">Tab_1_bg_disabled.png</text>
+<text x="210" y="865" class="filename">Tab_1_text_main_default.png</text>
+<text x="210" y="881" class="filename">Tab_1_text_main_selected.png</text>
+<text x="210" y="897" class="filename">Tab_1_text_main_disabled.png</text>
+<text x="406" y="865" class="filename">Tab_2_bg_default.png</text>
+<text x="406" y="881" class="filename">Tab_2_bg_selected.png</text>
+<text x="406" y="897" class="filename">Tab_2_bg_disabled.png</text>
+<text x="579" y="865" class="filename">Tab_2_text_main_default.png</text>
+<text x="579" y="881" class="filename">Tab_2_text_main_selected.png</text>
+<text x="579" y="897" class="filename">Tab_2_text_main_disabled.png</text>
+<text x="793" y="865" class="filename">Tab_3_bg_default.png</text>
+<text x="793" y="881" class="filename">Tab_3_bg_selected.png</text>
+<text x="793" y="897" class="filename">Tab_3_bg_disabled.png</text>
+<text x="970" y="865" class="filename">Tab_3_text_main_default.png</text>
+<text x="970" y="881" class="filename">Tab_3_text_main_selected.png</text>
+<text x="970" y="897" class="filename">Tab_3_text_main_disabled.png</text>
+<text x="1176" y="865" class="filename">Tab_4_bg_default.png</text>
+<text x="1176" y="881" class="filename">Tab_4_bg_selected.png</text>
+<text x="1176" y="897" class="filename">Tab_4_bg_disabled.png</text>
+<text x="1374" y="865" class="filename">Tab_4_text_sub_default.png</text>
+<text x="1374" y="881" class="filename">Tab_4_text_main_selected.png</text>
+<text x="1374" y="897" class="filename">Tab_4_text_sub_disabled.png</text>
+<text x="50" y="960" class="filename">Tab_Bottom_Bar.png</text>
+<text x="50" y="976" class="filename">Tab_Bottom_Bar_9slice.png</text>
+<text x="214" y="960" class="filename">Tab_Arrow.png</text>
+<text x="214" y="976" class="filename">Tab_Arrow_body.png</text>
+<text x="214" y="992" class="filename">Tab_Arrow_hole.png</text>
+</g>
+</svg>

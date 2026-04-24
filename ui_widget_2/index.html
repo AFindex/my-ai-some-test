@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tab 控件拼接演示</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="demo-card" aria-labelledby="demo-title">
+        <header class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Interactive Assembly Demo</p>
+            <h1 id="demo-title">Tab 控件拼接演示</h1>
+            <p class="hero-text">
+              根据拆分稿重组为可交互控件，支持默认、Hover、Pressed、Selected
+              四种交互反馈，并联动下方内容区的筛选结果。
+            </p>
+          </div>
+
+          <a class="reference-link" href="./src.svg" target="_blank" rel="noreferrer">
+            查看 SVG 拆分稿
+          </a>
+        </header>
+
+        <section class="component-stage" aria-label="Tab 控件演示区域">
+          <div class="tab-demo" id="tab-demo">
+            <div class="tab-track" role="tablist" aria-label="任务状态筛选">
+              <button
+                id="tab-all"
+                class="demo-tab is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-status="all"
+                data-title-cn="全部"
+                data-title-en="ALL"
+              >
+                <span class="demo-tab__zh">全部</span>
+                <span class="demo-tab__en">ALL</span>
+              </button>
+
+              <button
+                id="tab-completed"
+                class="demo-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-status="completed"
+                data-title-cn="已完成"
+                data-title-en="COMPLETE"
+              >
+                <span class="demo-tab__zh">已完成</span>
+                <span class="demo-tab__en">COMPLETE</span>
+              </button>
+
+              <button
+                id="tab-incomplete"
+                class="demo-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-status="incomplete"
+                data-title-cn="未完成"
+                data-title-en="INCOMPLETE"
+              >
+                <span class="demo-tab__zh">未完成</span>
+                <span class="demo-tab__en">INCOMPLETE</span>
+              </button>
+
+              <button
+                id="tab-ongoing"
+                class="demo-tab demo-tab--slanted"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-status="ongoing"
+                data-title-cn="进行中"
+                data-title-en="ONGOING"
+              >
+                <span class="demo-tab__zh">进行中</span>
+                <span class="demo-tab__en">ONGOING</span>
+              </button>
+            </div>
+
+            <div class="tab-rail-wrap" id="tab-rail-wrap" aria-hidden="true">
+              <div class="tab-rail"></div>
+              <div class="tab-indicator" id="tab-indicator"></div>
+            </div>
+          </div>
+
+          <div class="status-board" id="status-board" role="tabpanel" aria-labelledby="tab-all">
+            <aside class="status-summary">
+              <p class="summary-label">当前视图</p>
+              <div class="summary-title-wrap">
+                <h2 class="summary-title" id="summary-title">全部</h2>
+                <span class="summary-tag" id="summary-tag">ALL</span>
+              </div>
+              <p class="summary-text" id="summary-text">
+                展示所有任务条目，用来模拟控件处于总览状态时的拼接效果与内容联动。
+              </p>
+
+              <dl class="summary-metrics">
+                <div class="metric">
+                  <dt>可见条目</dt>
+                  <dd id="visible-count">6</dd>
+                </div>
+                <div class="metric">
+                  <dt>交互状态</dt>
+                  <dd>Hover / Selected</dd>
+                </div>
+              </dl>
+            </aside>
+
+            <section class="task-grid" aria-label="任务演示列表">
+              <article class="task-card" data-status="completed">
+                <span class="task-card__badge task-card__badge--completed">已完成</span>
+                <h3>首页 Banner 校验</h3>
+                <p>主视觉、红色高亮和底部箭头对齐已确认，可直接交付前端接入。</p>
+              </article>
+
+              <article class="task-card" data-status="ongoing">
+                <span class="task-card__badge task-card__badge--ongoing">进行中</span>
+                <h3>活动页文案替换</h3>
+                <p>当前正在联动多语言数据，切换到进行中状态时只保留活跃内容。</p>
+              </article>
+
+              <article class="task-card" data-status="incomplete">
+                <span class="task-card__badge task-card__badge--incomplete">未完成</span>
+                <h3>结算流程异常排查</h3>
+                <p>这个条目仍待处理，用来演示未完成状态下的灰白信息层级。</p>
+              </article>
+
+              <article class="task-card" data-status="completed">
+                <span class="task-card__badge task-card__badge--completed">已完成</span>
+                <h3>登录动效收尾</h3>
+                <p>按钮的按下反馈与鼠标悬停反馈已经拆开，避免 Selected 像 Click 一样闪动。</p>
+              </article>
+
+              <article class="task-card" data-status="ongoing">
+                <span class="task-card__badge task-card__badge--ongoing">进行中</span>
+                <h3>新手引导多语言</h3>
+                <p>继续沿用同一套 Tab 组件，只替换文案与内容区，不需要改造结构层。</p>
+              </article>
+
+              <article class="task-card" data-status="incomplete">
+                <span class="task-card__badge task-card__badge--incomplete">未完成</span>
+                <h3>成就页插画更新</h3>
+                <p>用于展示筛选命中为空时之外的正常未完成列表表现。</p>
+              </article>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
