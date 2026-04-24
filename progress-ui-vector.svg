@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1365" viewBox="0 0 2048 1365" role="img" aria-labelledby="title desc">
+  <title id="title">06 进度条 - UI拆分图集</title>
+  <desc id="desc">A hand-redrawn vector recreation of the progress bar UI breakdown sheet. No raster image is embedded.</desc>
+  <defs>
+    <linearGradient id="blackBase" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#171a1a"/>
+      <stop offset="0.72" stop-color="#111313"/>
+      <stop offset="1" stop-color="#0c0d0d"/>
+    </linearGradient>
+    <linearGradient id="redFill" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#b50000"/>
+      <stop offset="0.2" stop-color="#df0000"/>
+      <stop offset="0.78" stop-color="#f10000"/>
+      <stop offset="1" stop-color="#cf0000"/>
+    </linearGradient>
+    <linearGradient id="redFillDark" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#840000"/>
+      <stop offset="1" stop-color="#b60000"/>
+    </linearGradient>
+    <linearGradient id="yellowFill" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#f0aa00"/>
+      <stop offset="0.24" stop-color="#ffc400"/>
+      <stop offset="0.82" stop-color="#ffcf14"/>
+      <stop offset="1" stop-color="#f2b400"/>
+    </linearGradient>
+    <linearGradient id="yellowFillDark" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#d08a00"/>
+      <stop offset="1" stop-color="#f6be00"/>
+    </linearGradient>
+    <linearGradient id="grayStripe" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#8d8f91"/>
+      <stop offset="1" stop-color="#b0b2b4"/>
+    </linearGradient>
+    <linearGradient id="shadowGray" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#8d8d8d"/>
+      <stop offset="1" stop-color="#6d6d6d"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-20%" width="130%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".28"/>
+    </filter>
+    <filter id="tinyBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+    <pattern id="diagonalHatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="skewX(-18)">
+      <rect width="18" height="18" fill="transparent"/>
+      <rect x="2" y="-4" width="7" height="28" fill="#8c8f91"/>
+    </pattern>
+    <pattern id="darkHatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="skewX(-18)">
+      <rect width="18" height="18" fill="transparent"/>
+      <rect x="2" y="-4" width="7" height="28" fill="#2f3131"/>
+    </pattern>
+    <style>
+      .cn { font-family: "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif; }
+      .en { font-family: "Arial Narrow", "DIN Condensed", "Roboto Condensed", Arial, sans-serif; }
+      .heavy { font-weight: 800; }
+      .mid { font-weight: 700; }
+      .muted { fill: #6b6f72; }
+      .label { fill: #fff; font-size: 18px; font-weight: 800; letter-spacing: 0; }
+      .caption { fill: #1c1f20; font-size: 18px; font-weight: 700; }
+      .caption-small { fill: #26292b; font-size: 16px; font-weight: 700; }
+      .guide { stroke: #9d9d9d; stroke-width: 2; stroke-dasharray: 5 5; fill: none; }
+    </style>
+    <g id="tagBullet">
+      <rect x="0" y="0" width="10" height="7" rx="1.5" fill="#fff"/>
+      <polygon points="7,0 16,3.5 7,7" fill="#cfd3d6"/>
+    </g>
+    <g id="redIcon">
+      <path d="M8 0 L17 0 Q21 0 22 4 L27 18 Q28 24 22 24 L3 24 Q-2 24 0 18 L5 4 Q6 0 8 0Z" fill="#e90000"/>
+      <path d="M8 2 L17 2 Q19 2 20 5 L23 17 L4 17 L7 5 Q7.5 2 8 2Z" fill="#ff1919" opacity=".55"/>
+    </g>
+    <g id="yellowIcon">
+      <path d="M8 0 L17 0 Q21 0 22 4 L27 18 Q28 24 22 24 L3 24 Q-2 24 0 18 L5 4 Q6 0 8 0Z" fill="#ffc400"/>
+      <path d="M8 2 L17 2 Q19 2 20 5 L23 17 L4 17 L7 5 Q7.5 2 8 2Z" fill="#ffe14c" opacity=".5"/>
+    </g>
+    <g id="sectionTag">
+      <rect width="196" height="38" rx="4" fill="#050607"/>
+    </g>
+  </defs>
+
+  <rect width="2048" height="1365" fill="#f8f8f8"/>
+
+  <g class="cn" text-anchor="middle">
+    <text x="1024" y="88" fill="#050505" font-size="52" font-weight="900">06  进度条 - UI拆分图集</text>
+    <text x="1024" y="139" fill="#666" font-size="31" font-weight="700">2048x1365</text>
+  </g>
+
+  <!-- 1. 完整效果参考 -->
+  <g class="cn">
+    <use href="#sectionTag" x="45" y="160"/>
+    <text class="label" x="73" y="185">1. 完整效果参考</text>
+
+    <g transform="translate(84 228)">
+      <polygon points="323,55 955,55 934,118 296,118" fill="url(#shadowGray)" opacity=".92"/>
+      <polygon points="0,0 276,0 304,26 242,118 0,118" fill="url(#blackBase)"/>
+      <polygon points="242,28 948,28 928,118 242,118" fill="url(#blackBase)"/>
+      <polygon points="278,27 304,27 286,62 260,62" fill="#d90000"/>
+      <polygon points="280,28 742,28 703,100 229,100" fill="url(#redFill)"/>
+      <polygon points="280,28 300,42 258,92 229,100" fill="url(#redFillDark)" opacity=".92"/>
+      <polygon points="665,28 742,28 703,100 626,100" fill="#ff1c1c" opacity=".17"/>
+      <polygon points="724,30 854,30 829,75 702,75" fill="url(#darkHatch)"/>
+      <use href="#redIcon" transform="translate(887 55) scale(.72)"/>
+      <polygon points="275,2 303,26 947,26 948,28 304,28 276,0" fill="#242727"/>
+      <polygon points="244,100 338,100 338,105 240,105" fill="#040404"/>
+      <polygon points="362,101 445,101 445,105 362,105" fill="#060606"/>
+      <polygon points="246,101 323,106 323,110 240,106" fill="#0b0b0b"/>
+      <text class="en mid" x="40" y="36" fill="#aaaeb1" font-size="22">MISSION PROGRESS</text>
+      <text class="en heavy" x="38" y="97" fill="#dfe0e0" font-size="66">75<tspan font-size="42">%</tspan></text>
+    </g>
+
+    <g transform="translate(84 438)">
+      <polygon points="323,55 955,55 934,118 296,118" fill="url(#shadowGray)" opacity=".92"/>
+      <polygon points="0,0 276,0 304,26 242,118 0,118" fill="#211e06"/>
+      <polygon points="242,28 948,28 928,118 242,118" fill="url(#blackBase)"/>
+      <polygon points="260,10 276,0 304,26 286,26 276,10" fill="#f2b600"/>
+      <polygon points="278,27 304,27 286,62 260,62" fill="#ffc400"/>
+      <polygon points="280,28 572,28 529,100 229,100" fill="url(#yellowFill)"/>
+      <polygon points="280,28 300,42 258,92 229,100" fill="url(#yellowFillDark)" opacity=".92"/>
+      <polygon points="495,28 572,28 529,100 452,100" fill="#fff4a2" opacity=".16"/>
+      <polygon points="733,30 870,30 846,75 711,75" fill="url(#diagonalHatch)"/>
+      <use href="#yellowIcon" transform="translate(887 55) scale(.72)"/>
+      <polygon points="275,2 303,26 947,26 948,28 304,28 276,0" fill="#242727"/>
+      <polygon points="244,100 338,100 338,105 240,105" fill="#050505"/>
+      <polygon points="362,101 445,101 445,105 362,105" fill="#090909"/>
+      <polygon points="246,101 323,106 323,110 240,106" fill="#101010"/>
+      <text class="en mid" x="40" y="36" fill="#ffce19" font-size="22">DATA <tspan fill="#4e5960">COLLECTION</tspan></text>
+      <text class="en heavy" x="38" y="96" fill="#ffcf12" font-size="66">45<tspan font-size="42">%</tspan></text>
+    </g>
+  </g>
+
+  <!-- 2. 整体拆分 -->
+  <g class="cn">
+    <use href="#sectionTag" x="1133" y="160"/>
+    <text class="label" x="1162" y="185">2. 整体拆分 (分层结构)</text>
+
+    <g transform="translate(1158 250)">
+      <polygon points="15,3 700,0 676,71 0,71" fill="url(#blackBase)" filter="url(#softShadow)"/>
+      <polygon points="15,3 220,0 182,71 0,71" fill="#1a1d1d" opacity=".95"/>
+      <polygon points="520,8 649,8 626,54 495,54" fill="url(#diagonalHatch)"/>
+      <use href="#redIcon" transform="translate(650 34) scale(.62)"/>
+      <line class="guide" x1="700" y1="37" x2="763" y2="37"/>
+      <text class="caption-small" x="776" y="43">前景装饰层</text>
+
+      <polygon points="43,112 542,112 503,166 0,166" fill="url(#redFill)"/>
+      <polygon points="43,112 68,127 26,164 0,166" fill="url(#redFillDark)" opacity=".8"/>
+      <polygon points="100,166 165,166 165,170 100,170" fill="#990000"/>
+      <line class="guide" x1="700" y1="140" x2="763" y2="140"/>
+      <text class="caption-small" x="776" y="146">进度填充层</text>
+
+      <polygon points="38,190 696,190 670,251 0,251" fill="url(#blackBase)"/>
+      <line class="guide" x1="700" y1="220" x2="763" y2="220"/>
+      <text class="caption-small" x="776" y="226">底层背景板</text>
+
+      <polygon points="21,303 684,303 704,261 716,261 690,317 0,317" fill="url(#shadowGray)"/>
+      <line class="guide" x1="700" y1="292" x2="763" y2="292"/>
+      <text class="caption-small" x="776" y="298">投影层</text>
+    </g>
+
+    <g transform="translate(1158 640)">
+      <polygon points="15,3 700,0 676,71 0,71" fill="url(#blackBase)" filter="url(#softShadow)"/>
+      <polygon points="15,3 220,0 182,71 0,71" fill="#1a1d1d" opacity=".95"/>
+      <polygon points="520,8 649,8 626,54 495,54" fill="url(#diagonalHatch)"/>
+      <use href="#yellowIcon" transform="translate(650 34) scale(.62)"/>
+      <line class="guide" x1="700" y1="37" x2="763" y2="37"/>
+      <text class="caption-small" x="776" y="43">前景装饰层</text>
+
+      <polygon points="43,105 542,105 503,159 0,159" fill="url(#yellowFill)"/>
+      <polygon points="43,105 68,120 26,157 0,159" fill="url(#yellowFillDark)" opacity=".72"/>
+      <polygon points="100,159 165,159 165,163 100,163" fill="#d8a000"/>
+      <line class="guide" x1="700" y1="132" x2="763" y2="132"/>
+      <text class="caption-small" x="776" y="138">进度填充层</text>
+
+      <polygon points="38,184 696,184 670,245 0,245" fill="url(#blackBase)"/>
+      <line class="guide" x1="700" y1="214" x2="763" y2="214"/>
+      <text class="caption-small" x="776" y="220">底层背景板</text>
+
+      <polygon points="21,300 684,300 704,258 716,258 690,314 0,314" fill="url(#shadowGray)"/>
+      <line class="guide" x1="700" y1="289" x2="763" y2="289"/>
+      <text class="caption-small" x="776" y="295">投影层</text>
+    </g>
+  </g>
+
+  <!-- 3. 切片组件 -->
+  <g class="cn">
+    <use href="#sectionTag" x="45" y="602" width="160" height="38"/>
+    <text class="label" x="73" y="627">3. 切片组件</text>
+
+    <text class="caption" x="74" y="684">左侧文字背景板_黑</text>
+    <polygon points="53,708 267,708 233,761 0,761" transform="translate(0 0)" fill="url(#blackBase)"/>
+
+    <text class="caption" x="342" y="684">右侧主体背景板_黑</text>
+    <polygon points="322,708 644,708 612,761 291,761" fill="url(#blackBase)"/>
+
+    <text class="caption" x="710" y="684">右侧斜纹装饰</text>
+    <polygon points="710,707 858,707 832,761 683,761" fill="url(#diagonalHatch)"/>
+
+    <text class="caption" x="904" y="684">右侧小图饰_红</text>
+    <use href="#redIcon" transform="translate(955 726) scale(.75)"/>
+
+    <text class="caption" x="74" y="812">左侧文字背景板_黄</text>
+    <polygon points="53,843 267,843 233,896 0,896" transform="translate(0 0)" fill="#201e08"/>
+    <polygon points="53,843 267,843 233,896 0,896" fill="none" stroke="#f0c000" stroke-width="3"/>
+
+    <text class="caption" x="342" y="812">右侧小图饰_黄</text>
+    <use href="#yellowIcon" transform="translate(394 860) scale(.75)"/>
+
+    <text class="caption" x="594" y="812">进度填充_红</text>
+    <polygon points="554,843 763,843 736,896 524,896" fill="url(#redFill)"/>
+    <polygon points="554,843 580,860 544,892 524,896" fill="url(#redFillDark)" opacity=".72"/>
+
+    <text class="caption" x="864" y="812">进度填充_黄</text>
+    <polygon points="824,843 1032,843 1003,896 792,896" fill="url(#yellowFill)"/>
+    <polygon points="824,843 849,860 813,892 792,896" fill="url(#yellowFillDark)" opacity=".72"/>
+
+    <text class="caption" x="91" y="968">顶边高光_红</text>
+    <polygon points="91,993 202,993 190,1011 77,1011" fill="#e80000"/>
+    <polygon points="99,996 204,996 197,1003 87,1003" fill="#ff3434" opacity=".75"/>
+
+    <text class="caption" x="342" y="968">顶边高光_黄</text>
+    <polygon points="326,993 460,993 446,1011 313,1011" fill="#f2b800"/>
+    <polygon points="335,996 459,996 451,1003 323,1003" fill="#ffe45a" opacity=".72"/>
+
+    <text class="caption" x="594" y="968">底边细节_黑</text>
+    <polygon points="550,1006 624,1006 625,1011 543,1011" fill="#0a0a0a"/>
+    <polygon points="635,1007 680,1007 677,1012 631,1012" fill="#0a0a0a"/>
+    <polygon points="695,1007 731,1007 727,1012 690,1012" fill="#0a0a0a"/>
+    <polygon points="744,1007 777,1007 773,1012 737,1012" fill="#0a0a0a"/>
+
+    <text class="caption" x="864" y="968">右侧投影_灰</text>
+    <polygon points="862,1017 975,1017 1002,967 1015,967 986,1035 848,1035" fill="url(#shadowGray)"/>
+
+    <text class="caption" x="79" y="1058">整体投影_灰</text>
+    <polygon points="191,1073 600,1073 590,1089 184,1089" fill="url(#shadowGray)" opacity=".9"/>
+  </g>
+
+  <!-- 4. 文本组件 -->
+  <g class="cn">
+    <use href="#sectionTag" x="45" y="1130"/>
+    <use href="#tagBullet" transform="translate(53 1146) scale(.8)"/>
+    <text class="label" x="73" y="1155">4. 文本组件</text>
+
+    <text class="en mid" x="93" y="1230" fill="#7f8487" font-size="22">MISSION PROGRESS</text>
+    <text class="caption-small" x="83" y="1320">字体：方正战舰体</text>
+
+    <text class="en mid" x="379" y="1224" fill="#ffcc0e" font-size="17">DATA <tspan fill="#60707a">COLLECTION</tspan></text>
+    <text class="en heavy" x="403" y="1284" fill="#050505" font-size="57">75<tspan font-size="34">%</tspan></text>
+    <text class="caption-small" x="390" y="1320">字体：方正战舰体</text>
+
+    <text class="en heavy" x="602" y="1214" fill="#050505" font-size="22">Part</text>
+    <text class="en heavy" x="601" y="1275" fill="#ffc400" font-size="70">45<tspan font-size="38">%</tspan></text>
+    <text class="caption-small" x="574" y="1320">字体：DIN Condensed Bold</text>
+  </g>
+
+  <!-- 5. 可复用样式 -->
+  <g class="cn">
+    <use href="#sectionTag" x="833" y="1130"/>
+    <use href="#tagBullet" transform="translate(841 1146) scale(.8)"/>
+    <text class="label" x="861" y="1155">5. 可复用样式</text>
+    <line x1="1045" y1="1130" x2="1805" y2="1130" stroke="#cdcdcd" stroke-width="1"/>
+
+    <text class="caption" x="864" y="1229">颜色参考</text>
+    <polygon points="872,1260 884,1260 876,1315 864,1315" fill="url(#diagonalHatch)"/>
+    <rect x="902" y="1260" width="55" height="55" fill="#17191a"/>
+    <rect x="981" y="1260" width="55" height="55" fill="#56595b"/>
+    <rect x="1060" y="1260" width="55" height="55" fill="#ec0000"/>
+    <rect x="1138" y="1260" width="55" height="55" fill="#ffc400"/>
+    <rect x="1217" y="1260" width="55" height="55" fill="#cfd0d1"/>
+
+    <text class="caption" x="1385" y="1229">斜切角度参考</text>
+    <polygon points="1388,1254 1530,1254 1486,1320 1388,1320" fill="url(#blackBase)"/>
+    <polygon points="1486,1320 1530,1254 1580,1320" fill="#9a9a9a"/>
+    <line x1="1530" y1="1254" x2="1580" y2="1320" stroke="#1a1a1a" stroke-width="3"/>
+    <line x1="1530" y1="1254" x2="1520" y2="1244" stroke="#1a1a1a" stroke-width="3"/>
+    <line x1="1530" y1="1254" x2="1543" y2="1248" stroke="#1a1a1a" stroke-width="3"/>
+    <line x1="1580" y1="1320" x2="1568" y2="1327" stroke="#1a1a1a" stroke-width="3"/>
+    <line x1="1580" y1="1320" x2="1589" y2="1310" stroke="#1a1a1a" stroke-width="3"/>
+    <text class="caption-small" x="1534" y="1250">15°</text>
+    <text class="caption-small" x="1551" y="1318">15°</text>
+
+    <text class="caption" x="1702" y="1229">斜纹样式参考</text>
+    <polygon points="1702,1246 1846,1246 1821,1283 1677,1283" fill="url(#diagonalHatch)"/>
+    <polygon points="1685,1294 1815,1294 1790,1330 1660,1330" fill="url(#diagonalHatch)"/>
+  </g>
+</svg>

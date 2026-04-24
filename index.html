@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>进度条 UI 交互演示</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">06</span>
+        <div>
+          <h1>进度条 UI 演示台</h1>
+          <p>Progress Bar Vector Demo</p>
+        </div>
+      </div>
+      <div class="preset-strip" aria-label="样式预设">
+        <button class="preset-button is-active" type="button" data-preset="mission">
+          <span class="swatch red"></span>
+          Mission
+        </button>
+        <button class="preset-button" type="button" data-preset="data">
+          <span class="swatch yellow"></span>
+          Data
+        </button>
+        <button class="preset-button" type="button" data-preset="signal">
+          <span class="swatch cyan"></span>
+          Signal
+        </button>
+        <button class="preset-button" type="button" data-preset="mono">
+          <span class="swatch mono"></span>
+          Mono
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="workbench" aria-labelledby="stageTitle">
+        <div class="stage">
+          <div class="stage-toolbar">
+            <div>
+              <p class="eyebrow">Live SVG Component</p>
+              <h2 id="stageTitle">实时进度条</h2>
+            </div>
+            <div class="value-readout" aria-live="polite">
+              <span id="readoutValue">75</span><small>%</small>
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="progressSvg" class="progress-svg" viewBox="0 0 1080 210" role="img" aria-labelledby="progressTitle progressDesc">
+              <title id="progressTitle">可交互进度条</title>
+              <desc id="progressDesc">A manually drawn vector progress bar whose value, colors, text, ornaments, and visible layers can be changed.</desc>
+              <defs>
+                <linearGradient id="baseGradient" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#171a1a" />
+                  <stop offset="0.76" stop-color="#101212" />
+                  <stop offset="1" stop-color="#0b0c0c" />
+                </linearGradient>
+                <linearGradient id="fillGradient" x1="0" x2="1" y1="0" y2="0">
+                  <stop class="fill-stop-1" offset="0" stop-color="#b60000" />
+                  <stop class="fill-stop-2" offset=".24" stop-color="#ee0000" />
+                  <stop class="fill-stop-3" offset=".78" stop-color="#ff1414" />
+                  <stop class="fill-stop-4" offset="1" stop-color="#c90000" />
+                </linearGradient>
+                <linearGradient id="fillShade" x1="0" x2="1" y1="0" y2="0">
+                  <stop class="shade-stop-1" offset="0" stop-color="#830000" />
+                  <stop class="shade-stop-2" offset="1" stop-color="#bd0000" />
+                </linearGradient>
+                <linearGradient id="shadowGradient" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#8c8d8d" />
+                  <stop offset="1" stop-color="#666" />
+                </linearGradient>
+                <filter id="barShadow" x="-8%" y="-20%" width="120%" height="160%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="3" flood-color="#000" flood-opacity=".28" />
+                </filter>
+                <clipPath id="fillClip">
+                  <rect id="fillClipRect" x="287" y="50" width="470" height="104" />
+                </clipPath>
+                <pattern id="stripePattern" width="19" height="19" patternUnits="userSpaceOnUse" patternTransform="skewX(-18)">
+                  <rect width="19" height="19" fill="transparent" />
+                  <rect x="2" y="-4" width="7" height="29" fill="var(--stripe-color)" />
+                </pattern>
+              </defs>
+
+              <g id="layerShadow" class="bar-layer">
+                <polygon class="bar-shadow" points="372,86 1032,86 1008,166 329,166" fill="url(#shadowGradient)" opacity=".92" />
+              </g>
+              <g id="layerBase" class="bar-layer" filter="url(#barShadow)">
+                <polygon class="label-plate" points="34,31 320,31 354,61 279,166 34,166" fill="var(--plate-color)" />
+                <polygon class="main-plate" points="279,61 1023,61 998,166 279,166" fill="url(#baseGradient)" />
+                <polygon class="top-lip" points="318,33 354,61 1023,61 1024,64 355,64 320,31" fill="#242727" />
+              </g>
+              <g id="layerFill" class="bar-layer" clip-path="url(#fillClip)">
+                <polygon class="fill-body" points="312,62 828,62 781,146 247,146" fill="url(#fillGradient)" />
+                <polygon class="fill-nose" points="312,62 339,79 293,137 247,146" fill="url(#fillShade)" opacity=".82" />
+                <polygon class="fill-light" points="710,62 828,62 781,146 663,146" fill="#fff" opacity=".12" />
+                <polygon class="fill-top" points="312,62 337,62 316,86 291,86" fill="var(--accent)" opacity=".98" />
+              </g>
+              <g id="layerDetails" class="bar-layer">
+                <polygon points="287,146 396,146 396,152 282,152" fill="#050505" />
+                <polygon points="425,147 507,147 507,152 425,152" fill="#050505" />
+                <polygon points="286,149 375,154 375,159 281,154" fill="#0b0b0b" />
+              </g>
+              <g id="layerStripe" class="bar-layer">
+                <polygon points="790,64 936,64 910,119 764,119" fill="url(#stripePattern)" />
+              </g>
+              <g id="layerIcon" class="bar-layer" transform="translate(954 98)">
+                <path d="M9 0 L23 0 Q29 0 31 6 L38 26 Q40 34 31 34 L4 34 Q-4 34 0 26 L7 6 Q8 0 9 0Z" fill="var(--accent)" />
+                <path d="M11 4 L22 4 Q26 4 27 8 L32 24 L6 24 L10 8 Q10 4 11 4Z" fill="#fff" opacity=".28" />
+              </g>
+              <g id="layerText" class="bar-layer">
+                <text id="kickerText" class="kicker-text" x="76" y="74">MISSION PROGRESS</text>
+                <text class="percent-text" x="75" y="142"><tspan id="percentText">75</tspan><tspan class="percent-sign">%</tspan></text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="quick-actions" aria-label="快捷进度">
+            <button type="button" class="icon-button" data-jump="0" title="归零">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12v14H6z" /></svg>
+            </button>
+            <button type="button" class="jump-button" data-jump="25">25%</button>
+            <button type="button" class="jump-button" data-jump="45">45%</button>
+            <button type="button" class="jump-button" data-jump="75">75%</button>
+            <button type="button" class="jump-button" data-jump="100">100%</button>
+            <button type="button" id="pulseButton" class="icon-button is-wide" title="播放动画">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              <span>播放</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="controls" aria-label="进度条控制台">
+          <div class="control-group">
+            <div class="control-title">
+              <h2>参数</h2>
+              <button type="button" id="randomButton" class="ghost-button">随机</button>
+            </div>
+            <label class="field">
+              <span>进度</span>
+              <input id="progressRange" type="range" min="0" max="100" value="75" />
+            </label>
+            <label class="field field-row">
+              <span>数值</span>
+              <input id="progressNumber" type="number" min="0" max="100" value="75" />
+            </label>
+            <label class="field field-row">
+              <span>标题</span>
+              <input id="labelInput" type="text" value="MISSION PROGRESS" maxlength="24" />
+            </label>
+          </div>
+
+          <div class="control-group">
+            <div class="control-title">
+              <h2>层级</h2>
+              <button type="button" id="explodeButton" class="ghost-button">拆分</button>
+            </div>
+            <div class="toggle-grid">
+              <label><input type="checkbox" data-layer="layerText" checked />文字</label>
+              <label><input type="checkbox" data-layer="layerFill" checked />填充</label>
+              <label><input type="checkbox" data-layer="layerStripe" checked />斜纹</label>
+              <label><input type="checkbox" data-layer="layerIcon" checked />图饰</label>
+              <label><input type="checkbox" data-layer="layerDetails" checked />细节</label>
+              <label><input type="checkbox" data-layer="layerShadow" checked />投影</label>
+            </div>
+          </div>
+
+          <div class="control-group compact">
+            <h2>斜纹密度</h2>
+            <div class="segmented" role="group" aria-label="斜纹密度">
+              <button type="button" class="density-button" data-density="24">疏</button>
+              <button type="button" class="density-button is-active" data-density="19">中</button>
+              <button type="button" class="density-button" data-density="14">密</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="breakdown" aria-labelledby="breakdownTitle">
+        <div class="section-head">
+          <p class="eyebrow">Layer Structure</p>
+          <h2 id="breakdownTitle">分层拆解</h2>
+        </div>
+        <svg id="stackSvg" class="stack-svg" viewBox="0 0 1180 390" role="img" aria-labelledby="stackTitle">
+          <title id="stackTitle">进度条分层拆解</title>
+          <defs>
+            <linearGradient id="stackBase" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#171a1a" />
+              <stop offset="1" stop-color="#0c0d0d" />
+            </linearGradient>
+            <linearGradient id="stackShadow" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#919191" />
+              <stop offset="1" stop-color="#6d6d6d" />
+            </linearGradient>
+            <linearGradient id="stackFillGradient" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="var(--accent-3)" />
+              <stop offset=".25" stop-color="var(--accent)" />
+              <stop offset=".82" stop-color="var(--accent-2)" />
+              <stop offset="1" stop-color="var(--accent)" />
+            </linearGradient>
+            <linearGradient id="stackFillShade" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="var(--accent-3)" />
+              <stop offset="1" stop-color="var(--accent)" />
+            </linearGradient>
+            <pattern id="stackStripe" width="19" height="19" patternUnits="userSpaceOnUse" patternTransform="skewX(-18)">
+              <rect width="19" height="19" fill="transparent" />
+              <rect x="2" y="-4" width="7" height="29" fill="var(--stripe-color)" />
+            </pattern>
+          </defs>
+          <g id="stackFront" class="stack-layer">
+            <polygon points="74,26 910,26 878,98 38,98" fill="url(#stackBase)" />
+            <polygon points="74,26 296,26 258,98 38,98" fill="#1b1d1d" />
+            <polygon points="694,35 842,35 816,85 666,85" fill="url(#stackStripe)" />
+            <circle cx="862" cy="72" r="10" fill="var(--accent)" />
+            <text x="960" y="70">前景装饰层</text>
+          </g>
+          <g id="stackFill" class="stack-layer">
+            <polygon points="83,138 666,138 620,206 34,206" fill="url(#stackFillGradient)" />
+            <polygon points="83,138 116,154 67,201 34,206" fill="url(#stackFillShade)" opacity=".8" />
+            <text x="960" y="178">进度填充层</text>
+          </g>
+          <g id="stackBack" class="stack-layer">
+            <polygon points="72,242 912,242 878,318 34,318" fill="url(#stackBase)" />
+            <text x="960" y="285">底层背景板</text>
+          </g>
+          <g id="stackDrop" class="stack-layer">
+            <polygon points="58,346 890,346 916,304 932,304 896,366 34,366" fill="url(#stackShadow)" />
+            <text x="960" y="354">投影层</text>
+          </g>
+          <g class="stack-guides">
+            <line x1="918" y1="67" x2="946" y2="67" />
+            <line x1="672" y1="176" x2="946" y2="176" />
+            <line x1="914" y1="282" x2="946" y2="282" />
+            <line x1="932" y1="352" x2="946" y2="352" />
+          </g>
+        </svg>
+      </section>
+
+      <section class="reference" aria-labelledby="referenceTitle">
+        <div class="section-head">
+          <p class="eyebrow">Source Vector Sheet</p>
+          <h2 id="referenceTitle">完整矢量图集</h2>
+        </div>
+        <a class="reference-link" href="./progress-ui-vector.svg" target="_blank" rel="noreferrer">
+          <img src="./progress-ui-vector.svg" alt="进度条 UI 拆分矢量图集" />
+        </a>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
