@@ -1,0 +1,399 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-label="Hand redrawn Arknights-style UI widget sheet">
+  <defs>
+    <linearGradient id="darkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#202223"/>
+      <stop offset="48%" stop-color="#171919"/>
+      <stop offset="100%" stop-color="#252728"/>
+    </linearGradient>
+    <linearGradient id="deepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161818"/>
+      <stop offset="55%" stop-color="#232525"/>
+      <stop offset="100%" stop-color="#111313"/>
+    </linearGradient>
+    <linearGradient id="yellowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5ff00"/>
+      <stop offset="55%" stop-color="#d9f700"/>
+      <stop offset="100%" stop-color="#c7e000"/>
+    </linearGradient>
+    <linearGradient id="whiteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f7f7"/>
+      <stop offset="58%" stop-color="#e9e9e9"/>
+      <stop offset="100%" stop-color="#fdfdfd"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#66e9ff"/>
+      <stop offset="100%" stop-color="#13b9e8"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-18%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+    <filter id="softShadow" x="-15%" y="-18%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#000" flood-opacity=".24"/>
+    </filter>
+    <pattern id="darkTexture" width="92" height="70" patternUnits="userSpaceOnUse">
+      <rect width="92" height="70" fill="transparent"/>
+      <path d="M-10 70 L28 -6 H44 L5 70 Z" fill="#2b2d2d" opacity=".34"/>
+      <path d="M52 70 L88 -3 H96 L61 70 Z" fill="#0b0c0c" opacity=".32"/>
+      <path d="M18 7 H55" stroke="#484b4b" stroke-width="2" opacity=".18"/>
+      <path d="M8 53 H32 M68 15 H88 M45 35 H76" stroke="#6a6d6d" stroke-width="1" opacity=".12"/>
+      <path d="M72 68 L92 36" stroke="#030303" stroke-width="3" opacity=".23"/>
+    </pattern>
+    <pattern id="fineLines" width="56" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 14 H36 M9 5 H50" stroke="#cfd200" stroke-width=".8" opacity=".28"/>
+      <path d="M42 0 L28 18" stroke="#fff" stroke-width=".8" opacity=".14"/>
+    </pattern>
+    <pattern id="microBars" width="4" height="18" patternUnits="userSpaceOnUse">
+      <rect width="1.6" height="18" fill="#d7d7d7" opacity=".22"/>
+    </pattern>
+    <style>
+      .sheet-title{font:700 17px/1.2 "Arial","Microsoft YaHei",sans-serif;fill:#0c0d0d;letter-spacing:.1px}
+      .cn-lg{font:800 29px/1 "Arial","Microsoft YaHei",sans-serif;letter-spacing:.2px}
+      .cn-md{font:800 22px/1 "Arial","Microsoft YaHei",sans-serif;letter-spacing:.1px}
+      .cn-sm{font:800 16px/1 "Arial","Microsoft YaHei",sans-serif}
+      .en{font:700 10px/1 "Arial",sans-serif;letter-spacing:.15px}
+      .en-small{font:700 8px/1 "Arial",sans-serif;letter-spacing:.25px}
+      .num{font:800 21px/1 "Arial",sans-serif}
+      .panel-stroke{stroke:#050606;stroke-width:2.5;stroke-linejoin:miter}
+      .inner-stroke{stroke:#343737;stroke-width:1;fill:none;opacity:.92}
+      .tech{stroke:#858989;stroke-width:1;fill:none;opacity:.26}
+      .tech2{stroke:#0a0b0b;stroke-width:2;fill:none;opacity:.36}
+      .yellow{fill:#dfff00}
+      .muted{fill:#9b9d9e}
+      .white{fill:#f3f3f3}
+      .blackText{fill:#0b0c0c}
+      .darkText{fill:#1b1d1d}
+      .label-dim{fill:#7f8383}
+    </style>
+    <symbol id="cornerCuts" viewBox="0 0 100 100">
+      <path d="M5 21 L21 5 M82 96 L96 82" stroke="currentColor" stroke-width="5" fill="none"/>
+      <path d="M7 31 L31 7 M70 96 L96 70" stroke="currentColor" stroke-width="2" fill="none" opacity=".75"/>
+    </symbol>
+    <symbol id="iconX" viewBox="0 0 48 48">
+      <path d="M10 10 L38 38 M38 10 L10 38" stroke="currentColor" stroke-width="5.5" stroke-linecap="square"/>
+    </symbol>
+    <symbol id="iconPlus" viewBox="0 0 42 42">
+      <path d="M21 8 V34 M8 21 H34" stroke="currentColor" stroke-width="4" stroke-linecap="square"/>
+    </symbol>
+    <symbol id="iconChevron" viewBox="0 0 26 42">
+      <path d="M8 7 L20 21 L8 35" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="square"/>
+    </symbol>
+    <symbol id="iconHome" viewBox="0 0 48 48">
+      <rect x="6" y="6" width="15" height="15" rx="1" fill="currentColor"/>
+      <rect x="27" y="6" width="15" height="15" rx="1" fill="currentColor"/>
+      <rect x="6" y="27" width="15" height="15" rx="1" fill="currentColor"/>
+      <rect x="27" y="27" width="15" height="15" rx="1" fill="currentColor"/>
+    </symbol>
+    <symbol id="iconOperator" viewBox="0 0 56 56">
+      <circle cx="28" cy="18" r="11" fill="currentColor"/>
+      <path d="M9 48 C11 35 18 29 28 29 C38 29 45 35 47 48 Z" fill="currentColor"/>
+      <path d="M17 14 C14 18 14 25 18 31 M39 14 C43 19 42 26 38 31" fill="none" stroke="#1b1d1d" stroke-width="5" opacity=".85"/>
+    </symbol>
+    <symbol id="iconSquad" viewBox="0 0 58 58">
+      <path d="M17 15 C17 8 26 8 26 15 C26 22 22 24 22 28 C22 32 29 34 30 45 L10 45 C11 34 18 32 18 28 C18 24 17 21 17 15 Z" fill="currentColor"/>
+      <path d="M31 15 C31 8 40 8 40 15 C40 22 36 24 36 28 C36 32 43 34 45 45 L25 45 C27 34 33 32 33 28 C33 24 31 22 31 15 Z" fill="currentColor" opacity=".86"/>
+      <path d="M24 14 C24 7 33 7 33 14 C33 22 29 24 29 28 C29 33 37 35 39 48 L18 48 C20 35 27 33 27 28 C27 24 24 22 24 14 Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="iconQuest" viewBox="0 0 50 58">
+      <path d="M13 4 H37 L43 10 V52 H7 V4 Z" fill="currentColor"/>
+      <path d="M37 4 V13 H43" fill="#d8d8d8"/>
+      <path d="M16 18 H34 M16 26 H34 M16 34 H30 M17 43 H33" stroke="#1a1c1c" stroke-width="3"/>
+      <path d="M11 8 H20" stroke="#1a1c1c" stroke-width="2"/>
+    </symbol>
+    <symbol id="iconStorage" viewBox="0 0 56 56">
+      <path d="M10 17 L28 7 L46 17 L28 27 Z" fill="currentColor"/>
+      <path d="M10 18 L28 28 V50 L10 40 Z" fill="currentColor" opacity=".86"/>
+      <path d="M46 18 L28 28 V50 L46 40 Z" fill="currentColor" opacity=".72"/>
+      <path d="M28 27 V50 M17 14 L35 24 M39 14 L21 24" stroke="#1c1d1d" stroke-width="2" opacity=".8"/>
+    </symbol>
+    <symbol id="iconPermit" viewBox="0 0 48 48">
+      <path d="M24 4 L42 14 V34 L24 44 L6 34 V14 Z" fill="#e7e7e7"/>
+      <path d="M24 4 V24 L6 14 M24 24 L42 14 M24 24 V44" stroke="#6d7071" stroke-width="2"/>
+      <path d="M15 11 L25 18 L18 27 L8 20 Z" fill="#aeb2b4"/>
+      <path d="M31 9 L41 15 L34 23 L25 18 Z" fill="#f6f6f6"/>
+      <path d="M24 44 L18 27 L34 23 L42 34 Z" fill="#b8bdbe"/>
+    </symbol>
+    <symbol id="iconOrundum" viewBox="0 0 48 48">
+      <path d="M7 8 L41 8 L32 39 L24 43 L16 39 Z" fill="#65ddff" stroke="#141617" stroke-width="2"/>
+      <path d="M7 8 L24 24 L41 8 M16 39 L24 24 L32 39" fill="none" stroke="#e2fbff" stroke-width="2"/>
+      <path d="M12 12 L24 23 L36 12" fill="none" stroke="#198caf" stroke-width="3"/>
+    </symbol>
+    <symbol id="iconCredit" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="18" fill="#f1d06b" stroke="#171717" stroke-width="2"/>
+      <circle cx="24" cy="24" r="12" fill="none" stroke="#876d2f" stroke-width="2"/>
+      <path d="M24 11 V37 M14 24 H34 M17 16 L31 32 M31 16 L17 32" stroke="#876d2f" stroke-width="2"/>
+      <path d="M18 20 L24 16 L30 20 V28 L24 32 L18 28 Z" fill="none" stroke="#876d2f" stroke-width="2"/>
+    </symbol>
+    <symbol id="iconRhodes" viewBox="0 0 54 54">
+      <path d="M27 4 L47 24 L27 50 L7 24 Z" fill="#eef0f0"/>
+      <path d="M27 10 L40 25 L27 43 L14 25 Z" fill="#111313"/>
+      <path d="M27 12 L33 24 L27 35 L21 24 Z" fill="#eef0f0"/>
+      <path d="M18 25 H36 M27 10 V40" stroke="#eef0f0" stroke-width="2"/>
+    </symbol>
+    <symbol id="iconBeaker" viewBox="0 0 54 54">
+      <path d="M21 8 H33 V19 L44 43 H10 L21 19 Z" fill="#f4f4f4"/>
+      <path d="M18 29 H36 L40 40 H14 Z" fill="#141616"/>
+      <path d="M21 8 H33 M17 19 H37" stroke="#f4f4f4" stroke-width="4" stroke-linecap="square"/>
+      <circle cx="25" cy="35" r="2" fill="#f4f4f4"/>
+    </symbol>
+    <symbol id="iconTower" viewBox="0 0 112 112">
+      <path d="M56 4 L104 52 L56 108 L8 52 Z" fill="none" stroke="#777b7c" stroke-width="5"/>
+      <path d="M25 82 L49 21 L57 21 L86 84 L64 77 L59 55 L50 55 L45 77 Z" fill="#f2f2f2"/>
+      <path d="M49 21 L56 10 L64 21 M44 48 L69 48 M45 75 L66 75" fill="none" stroke="#202222" stroke-width="5"/>
+      <path d="M35 84 L52 34 M73 83 L60 33" stroke="#f2f2f2" stroke-width="5"/>
+      <path d="M26 33 L14 52 L24 73 M87 31 L100 52 L88 76" fill="none" stroke="#b7babb" stroke-width="4"/>
+    </symbol>
+    <symbol id="iconBell" viewBox="0 0 58 58">
+      <path d="M16 42 H42 C38 37 39 29 38 22 C37 13 31 10 29 10 C20 10 18 19 18 27 C18 33 19 38 16 42 Z" fill="currentColor"/>
+      <path d="M24 44 C25 49 33 49 34 44 Z" fill="currentColor"/>
+      <path d="M25 10 C25 7 33 7 33 10" stroke="currentColor" stroke-width="4" fill="none"/>
+    </symbol>
+  </defs>
+
+  <rect width="1672" height="941" fill="#fff"/>
+
+  <!-- 01 Buttons -->
+  <text x="66" y="78" class="sheet-title">01/　按钮组</text>
+  <g filter="url(#shadow)">
+    <path d="M66 125 L86 106 H347 V190 L332 204 H66 Z" fill="url(#darkGrad)" class="panel-stroke"/>
+    <path d="M66 125 L86 106 H347 V190 L332 204 H66 Z" fill="url(#darkTexture)" opacity=".72"/>
+    <path d="M73 124 L91 113 H336 V184 L326 196 H74 Z" class="inner-stroke"/>
+    <path d="M91 162 L112 133" stroke="#dfff00" stroke-width="4" stroke-linecap="square"/>
+    <path d="M306 112 L340 112 M311 199 H329 M303 124 L314 108" class="tech"/>
+    <text x="141" y="159" class="cn-lg white">确认作战</text>
+    <text x="141" y="183" class="en" fill="#cfd1d1">// CONFIRM</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <path d="M374 124 L393 106 H481 V188 L468 202 H380 L374 196 Z" fill="url(#darkGrad)" class="panel-stroke"/>
+    <path d="M374 124 L393 106 H481 V188 L468 202 H380 L374 196 Z" fill="url(#darkTexture)" opacity=".75"/>
+    <path d="M383 124 L399 114 H472 V184 L463 194 H385 Z" class="inner-stroke"/>
+    <use href="#iconX" x="403" y="127" width="48" height="48" color="#f1f1f1"/>
+    <text x="427" y="183" text-anchor="middle" class="en" fill="#cdd0d0">// CLOSE</text>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <path d="M66 254 L86 235 H244 V314 L236 322 H74 L66 314 Z" fill="url(#whiteGrad)" stroke="#8f9495" stroke-width="2.2" stroke-linejoin="miter"/>
+    <path d="M75 255 L91 241 H236 V309 L230 316 H76 Z" stroke="#d6d8d8" stroke-width="1.2" fill="none"/>
+    <path d="M79 257 L98 239 M71 269 L86 254 M220 317 L236 301" stroke="#222526" stroke-width="3"/>
+    <path d="M239 307 L240 310 M235 313 L237 315" stroke="#7d8283" stroke-width="2"/>
+    <text x="112" y="276" class="cn-md darkText">取消</text>
+    <text x="113" y="299" class="en" fill="#2f3334">// CANCEL</text>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <path d="M286 254 L304 235 H489 V303 L474 318 H286 Z" fill="url(#yellowGrad)" stroke="#acc500" stroke-width="2.2" stroke-linejoin="miter"/>
+    <path d="M294 255 L311 241 H481 V299 L469 311 H294 Z" stroke="#f6ff67" stroke-width="1.1" fill="none" opacity=".68"/>
+    <path d="M299 257 L319 237 M456 317 L486 287 M468 317 L487 298" stroke="#222526" stroke-width="4"/>
+    <path d="M382 235 L426 235 M353 315 H419" stroke="#f6ff00" stroke-width="2" opacity=".5"/>
+    <text x="328" y="276" class="cn-md blackText">开始行动</text>
+    <text x="329" y="299" class="en" fill="#171818">// START</text>
+  </g>
+
+  <!-- 02 Navigation -->
+  <text x="582" y="78" class="sheet-title">02/　导航栏</text>
+  <g filter="url(#shadow)">
+    <path d="M579 149 L604 122 H723 L735 126 H1198 L1219 149 V249 L1198 270 H1097 L1089 266 H707 L698 270 H602 L579 249 Z" fill="url(#deepGrad)" class="panel-stroke"/>
+    <path d="M579 149 L604 122 H723 L735 126 H1198 L1219 149 V249 L1198 270 H1097 L1089 266 H707 L698 270 H602 L579 249 Z" fill="url(#darkTexture)" opacity=".7"/>
+    <path d="M593 151 L612 133 H1191 L1207 151 V244 L1192 259 H606 L593 244 Z" class="inner-stroke"/>
+    <path d="M617 136 H700 L694 142 H610 Z" fill="#dfff00"/>
+    <path d="M598 149 L621 127 M1178 128 L1211 159 M1190 261 L1212 239" class="tech"/>
+    <path d="M711 145 V253 M833 145 V253 M951 145 V253 M1069 145 V253" stroke="#0a0b0b" stroke-width="2" opacity=".55"/>
+    <path d="M713 151 V245 M835 151 V245 M953 151 V245 M1071 151 V245" stroke="#383b3b" stroke-width="1" opacity=".45"/>
+    <g transform="translate(633 158)">
+      <use href="#iconHome" width="48" height="48" color="#dfff00"/>
+      <text x="24" y="66" text-anchor="middle" class="cn-md yellow">首页</text>
+      <text x="24" y="84" text-anchor="middle" class="en-small" fill="#dfff00">// HOME</text>
+    </g>
+    <g transform="translate(748 158)">
+      <use href="#iconOperator" width="56" height="56" color="#d8d8d8"/>
+      <text x="28" y="66" text-anchor="middle" class="cn-md white">干员</text>
+      <text x="28" y="84" text-anchor="middle" class="en-small" fill="#8b8d8e">// OPERATOR</text>
+    </g>
+    <g transform="translate(864 158)">
+      <use href="#iconSquad" width="58" height="58" color="#d8d8d8"/>
+      <text x="29" y="66" text-anchor="middle" class="cn-md white">编队</text>
+      <text x="29" y="84" text-anchor="middle" class="en-small" fill="#8b8d8e">// SQUAD</text>
+    </g>
+    <g transform="translate(985 158)">
+      <use href="#iconQuest" width="50" height="58" color="#d8d8d8"/>
+      <text x="25" y="66" text-anchor="middle" class="cn-md white">任务</text>
+      <text x="25" y="84" text-anchor="middle" class="en-small" fill="#8b8d8e">// QUEST</text>
+    </g>
+    <g transform="translate(1101 158)">
+      <use href="#iconStorage" width="56" height="56" color="#d8d8d8"/>
+      <text x="28" y="66" text-anchor="middle" class="cn-md white">仓库</text>
+      <text x="28" y="84" text-anchor="middle" class="en-small" fill="#8b8d8e">// STORAGE</text>
+    </g>
+  </g>
+
+  <!-- 03 Resources -->
+  <text x="1297" y="78" class="sheet-title">03/　资源条</text>
+  <g filter="url(#shadow)">
+    <path d="M1303 126 L1319 110 H1607 V154 L1593 169 H1303 Z" fill="url(#darkGrad)" class="panel-stroke"/>
+    <path d="M1303 126 L1319 110 H1607 V154 L1593 169 H1303 Z" fill="url(#darkTexture)" opacity=".72"/>
+    <path d="M1573 110 H1607 V154 L1593 169 H1573 Z" fill="url(#yellowGrad)" stroke="#acc500" stroke-width="2"/>
+    <path d="M1442 111 H1573 L1573 169 H1418 Z" fill="#111313" opacity=".44"/>
+    <use href="#iconPermit" x="1323" y="123" width="35" height="35"/>
+    <text x="1372" y="137" class="cn-sm white">作战许可</text>
+    <text x="1373" y="153" class="en-small" fill="#8b8d8e">// PERMIT</text>
+    <text x="1550" y="149" text-anchor="end" class="num white">1280</text>
+    <use href="#iconPlus" x="1576" y="119" width="30" height="30" color="#111313"/>
+  </g>
+  <g filter="url(#shadow)">
+    <path d="M1303 207 L1319 190 H1607 V234 L1593 249 H1303 Z" fill="url(#darkGrad)" class="panel-stroke"/>
+    <path d="M1303 207 L1319 190 H1607 V234 L1593 249 H1303 Z" fill="url(#darkTexture)" opacity=".72"/>
+    <path d="M1573 190 H1607 V234 L1593 249 H1573 Z" fill="url(#yellowGrad)" stroke="#acc500" stroke-width="2"/>
+    <path d="M1442 191 H1573 L1573 249 H1418 Z" fill="#111313" opacity=".44"/>
+    <use href="#iconOrundum" x="1323" y="203" width="35" height="35"/>
+    <text x="1372" y="217" class="cn-sm white">合成玉</text>
+    <text x="1373" y="233" class="en-small" fill="#8b8d8e">// ORUNDUM</text>
+    <text x="1550" y="230" text-anchor="end" class="num white">3650</text>
+    <use href="#iconPlus" x="1576" y="199" width="30" height="30" color="#111313"/>
+  </g>
+  <g filter="url(#shadow)">
+    <path d="M1303 287 L1319 271 H1607 V315 L1593 329 H1303 Z" fill="url(#darkGrad)" class="panel-stroke"/>
+    <path d="M1303 287 L1319 271 H1607 V315 L1593 329 H1303 Z" fill="url(#darkTexture)" opacity=".72"/>
+    <path d="M1573 271 H1607 V315 L1593 329 H1573 Z" fill="url(#yellowGrad)" stroke="#acc500" stroke-width="2"/>
+    <path d="M1442 272 H1573 L1573 329 H1418 Z" fill="#111313" opacity=".44"/>
+    <use href="#iconCredit" x="1323" y="284" width="35" height="35"/>
+    <text x="1372" y="298" class="cn-sm white">信用点</text>
+    <text x="1373" y="314" class="en-small" fill="#8b8d8e">// CREDIT</text>
+    <text x="1550" y="310" text-anchor="end" class="num white">24890</text>
+    <use href="#iconPlus" x="1576" y="279" width="30" height="30" color="#111313"/>
+  </g>
+
+  <!-- 04 List -->
+  <text x="66" y="386" class="sheet-title">04/　列表项</text>
+  <g filter="url(#shadow)">
+    <path d="M66 412 H440 V474 H66 Z" fill="url(#darkGrad)" class="panel-stroke"/>
+    <path d="M66 412 H440 V474 H66 Z" fill="url(#darkTexture)" opacity=".72"/>
+    <rect x="66" y="412" width="4" height="62" fill="#dfff00"/>
+    <rect x="81" y="423" width="39" height="39" fill="#222424" stroke="#0c0d0d" stroke-width="2"/>
+    <use href="#iconRhodes" x="84" y="426" width="33" height="33"/>
+    <text x="136" y="449" class="num" fill="#747777">01</text>
+    <text x="181" y="441" class="cn-sm white">罗德岛物流运输单元</text>
+    <text x="181" y="459" class="en-small" fill="#7f8383">// RHODES ISLAND LOGISTICS</text>
+    <use href="#iconChevron" x="407" y="425" width="24" height="36" color="#f4f4f4"/>
+    <path d="M125 474 L157 413 M330 414 H431 M374 471 H433" class="tech2"/>
+  </g>
+  <g filter="url(#shadow)">
+    <path d="M66 494 H440 V556 H66 Z" fill="url(#darkGrad)" class="panel-stroke"/>
+    <path d="M66 494 H440 V556 H66 Z" fill="url(#darkTexture)" opacity=".72"/>
+    <rect x="66" y="494" width="4" height="62" fill="#2bd9ff"/>
+    <rect x="81" y="505" width="39" height="39" fill="#111313" stroke="#0c0d0d" stroke-width="2"/>
+    <use href="#iconBeaker" x="84" y="508" width="33" height="33"/>
+    <text x="136" y="531" class="num" fill="#37d9ff">02</text>
+    <text x="181" y="523" class="cn-sm white">罗德岛物流运输单元</text>
+    <text x="181" y="541" class="en-small" fill="#7f8383">// RHODES ISLAND LOGISTICS</text>
+    <use href="#iconChevron" x="407" y="507" width="24" height="36" color="#f4f4f4"/>
+    <path d="M125 556 L157 494 M330 496 H431 M374 553 H433" class="tech2"/>
+  </g>
+  <g filter="url(#shadow)">
+    <path d="M66 578 H440 V640 H66 Z" fill="url(#darkGrad)" class="panel-stroke"/>
+    <path d="M66 578 H440 V640 H66 Z" fill="url(#darkTexture)" opacity=".72"/>
+    <rect x="66" y="578" width="4" height="62" fill="#3d4141"/>
+    <rect x="81" y="589" width="39" height="39" fill="#222424" stroke="#0c0d0d" stroke-width="2"/>
+    <use href="#iconRhodes" x="84" y="592" width="33" height="33"/>
+    <text x="136" y="615" class="num" fill="#747777">03</text>
+    <text x="181" y="607" class="cn-sm white">罗德岛物流运输单元</text>
+    <text x="181" y="625" class="en-small" fill="#7f8383">// RHODES ISLAND LOGISTICS</text>
+    <use href="#iconChevron" x="407" y="591" width="24" height="36" color="#f4f4f4"/>
+    <path d="M125 640 L157 578 M330 580 H431 M374 637 H433" class="tech2"/>
+  </g>
+
+  <!-- 05 Card -->
+  <text x="525" y="386" class="sheet-title">05/　卡片面板</text>
+  <g filter="url(#shadow)">
+    <path d="M525 413 H860 L884 438 V637 H528 L525 634 Z" fill="url(#darkGrad)" class="panel-stroke"/>
+    <path d="M525 413 H860 L884 438 V637 H528 L525 634 Z" fill="url(#darkTexture)" opacity=".78"/>
+    <path d="M528 414 H856 L881 439 V568 H525 V413 Z" fill="#1b1d1d" opacity=".62"/>
+    <path d="M525 570 H884 V637 H528 L525 634 Z" fill="#282a2a" opacity=".9"/>
+    <path d="M805 570 H884 V637 H763 Z" fill="url(#yellowGrad)"/>
+    <path d="M824 571 L765 637 H884 V615 L838 571 Z" fill="#bdda00" opacity=".65"/>
+    <path d="M533 420 H579 M532 628 H576 M807 632 H878 M854 419 L881 444" class="tech"/>
+    <use href="#iconTower" x="552" y="443" width="114" height="114"/>
+    <text x="683" y="459" class="en" fill="#d9dada">OPERATOR</text>
+    <text x="683" y="488" class="cn-md white">干员管理系统</text>
+    <text x="683" y="511" class="en-small" fill="#a3a5a5">// OPERATOR MANAGEMENT SYSTEM</text>
+    <text x="563" y="606" class="cn-sm white">详细信息</text>
+    <text x="563" y="623" class="en-small" fill="#8d9090">// DETAILS</text>
+    <use href="#iconChevron" x="843" y="591" width="28" height="40" color="#111313"/>
+  </g>
+
+  <!-- 06 Slider -->
+  <text x="940" y="430" class="sheet-title">06/　滑块控件</text>
+  <g filter="url(#shadow)">
+    <rect x="940" y="489" width="42" height="42" fill="#202223" stroke="#060707" stroke-width="2"/>
+    <path d="M952 510 H970" stroke="#ededed" stroke-width="3"/>
+    <rect x="992" y="508" width="244" height="8" fill="#222424" stroke="#090a0a" stroke-width="2"/>
+    <rect x="994" y="510" width="118" height="4" fill="#dfff00"/>
+    <rect x="1101" y="499" width="25" height="25" fill="#171919" stroke="#050606" stroke-width="2"/>
+    <rect x="1246" y="489" width="42" height="42" fill="#202223" stroke="#060707" stroke-width="2"/>
+    <use href="#iconPlus" x="1254" y="497" width="26" height="26" color="#ededed"/>
+  </g>
+
+  <!-- 07 Switch -->
+  <text x="1351" y="430" class="sheet-title">07/　开关控件</text>
+  <g filter="url(#shadow)">
+    <path d="M1352 484 H1608 V541 H1352 Z" fill="#1e2020" stroke="#080909" stroke-width="2"/>
+    <path d="M1510 484 H1608 V541 H1486 Z" fill="url(#yellowGrad)" stroke="#acc500" stroke-width="2"/>
+    <path d="M1510 484 L1486 541 H1352 V484 Z" fill="#2b2d2d" opacity=".96"/>
+    <path d="M1548 484 H1608 V541 H1487 Z" fill="#dfff00" opacity=".72"/>
+    <text x="1417" y="519" text-anchor="middle" class="cn-md" fill="#7b7d7e">OFF</text>
+    <text x="1536" y="519" text-anchor="middle" class="cn-md blackText">ON</text>
+    <path d="M1584 497 V526" stroke="#141515" stroke-width="5"/>
+  </g>
+
+  <!-- 08 Progress -->
+  <text x="66" y="709" class="sheet-title">08/　进度条</text>
+  <g filter="url(#shadow)">
+    <path d="M66 742 H458 L479 763 V826 H88 L66 805 Z" fill="url(#darkGrad)" class="panel-stroke"/>
+    <path d="M66 742 H458 L479 763 V826 H88 L66 805 Z" fill="url(#darkTexture)" opacity=".72"/>
+    <path d="M75 748 H452 L471 767 V817 H93 L75 800 Z" class="inner-stroke"/>
+    <text x="92" y="775" class="cn-sm white">数据传输中......</text>
+    <text x="216" y="775" class="en-small" fill="#838787">// DATA TRANSFER</text>
+    <text x="448" y="782" text-anchor="end" class="num white">72%</text>
+    <rect x="93" y="793" width="354" height="8" fill="#0c0d0d"/>
+    <path d="M93 793 H303 L270 802 H93 Z" fill="#dfff00"/>
+    <path d="M196 800 H262 L253 806 H205 Z" fill="#dfff00" opacity=".85"/>
+    <rect x="399" y="804" width="54" height="12" fill="url(#microBars)"/>
+    <path d="M448 748 L472 771 M456 818 H474" class="tech"/>
+  </g>
+
+  <!-- 09 Tabs -->
+  <text x="541" y="709" class="sheet-title">09/　标签页</text>
+  <g filter="url(#shadow)">
+    <path d="M538 774 L559 752 H669 L684 767 V805 L664 826 H540 L538 824 Z" fill="url(#yellowGrad)" stroke="#acc500" stroke-width="2"/>
+    <path d="M676 774 L699 752 H804 L823 771 V805 L803 826 H664 L684 805 V767 Z" fill="url(#darkGrad)" class="panel-stroke"/>
+    <path d="M676 774 L699 752 H804 L823 771 V805 L803 826 H664 L684 805 V767 Z" fill="url(#darkTexture)" opacity=".7"/>
+    <path d="M817 774 L840 752 H947 L965 771 V805 L945 826 H804 L823 805 V771 Z" fill="url(#darkGrad)" class="panel-stroke"/>
+    <path d="M817 774 L840 752 H947 L965 771 V805 L945 826 H804 L823 805 V771 Z" fill="url(#darkTexture)" opacity=".7"/>
+    <path d="M958 774 L982 752 H1092 L1099 759 V805 L1079 826 H945 L965 805 V771 Z" fill="url(#darkGrad)" class="panel-stroke"/>
+    <path d="M958 774 L982 752 H1092 L1099 759 V805 L1079 826 H945 L965 805 V771 Z" fill="url(#darkTexture)" opacity=".7"/>
+    <path d="M797 753 L811 765 L824 752" fill="#f2f2f2"/>
+    <path d="M947 753 L960 764 L972 752" fill="#f2f2f2"/>
+    <text x="611" y="789" text-anchor="middle" class="cn-md blackText">信息</text>
+    <text x="611" y="808" text-anchor="middle" class="en-small" fill="#141515">// INFO</text>
+    <text x="748" y="789" text-anchor="middle" class="cn-md muted">技能</text>
+    <text x="748" y="808" text-anchor="middle" class="en-small" fill="#858888">// SKILL</text>
+    <text x="884" y="789" text-anchor="middle" class="cn-md muted">档案</text>
+    <text x="884" y="808" text-anchor="middle" class="en-small" fill="#858888">// ARCHIVE</text>
+    <text x="1021" y="789" text-anchor="middle" class="cn-md muted">模组</text>
+    <text x="1021" y="808" text-anchor="middle" class="en-small" fill="#858888">// MODULE</text>
+  </g>
+
+  <!-- 10 Toast -->
+  <text x="1192" y="709" class="sheet-title">10/　通知提示</text>
+  <g filter="url(#shadow)">
+    <path d="M1192 742 H1278 V826 H1192 Z" fill="#262828" stroke="#080909" stroke-width="2"/>
+    <path d="M1280 742 H1498 L1515 745 H1607 V826 H1280 Z" fill="url(#darkGrad)" class="panel-stroke"/>
+    <path d="M1280 742 H1498 L1515 745 H1607 V826 H1280 Z" fill="url(#darkTexture)" opacity=".72"/>
+    <path d="M1258 744 L1277 744 V763 Z" fill="#dfff00"/>
+    <use href="#iconBell" x="1208" y="762" width="58" height="58" color="#f2f2f2"/>
+    <text x="1320" y="781" class="cn-sm white">干员已返回基建</text>
+    <text x="1320" y="802" class="en-small" fill="#8b8d8e">// OPERATOR HAS RETURNED</text>
+    <use href="#iconX" x="1564" y="756" width="38" height="38" color="#bfc1c1"/>
+    <path d="M1285 823 H1605" stroke="#dfff00" stroke-width="3"/>
+    <path d="M1293 747 H1343 M1500 743 L1526 748 M1558 822 H1604" class="tech"/>
+  </g>
+</svg>

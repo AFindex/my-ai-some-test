@@ -1,0 +1,507 @@
+:root {
+  color-scheme: light;
+  --ink: #111313;
+  --panel: #191b1b;
+  --panel-2: #242727;
+  --edge: #050606;
+  --accent: #dfff00;
+  --accent-dim: #aeca00;
+  --cyan: #25d8ff;
+  --white: #f4f4f4;
+  --muted: #8c9090;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: #fff;
+}
+
+body {
+  overflow: auto;
+}
+
+.page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #fff;
+}
+
+.stage-shell {
+  width: min(100vw, 1672px);
+  aspect-ratio: 1672 / 941;
+}
+
+.stage {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hit {
+  cursor: pointer;
+  outline: none;
+}
+
+.hit-shape {
+  fill: rgba(223, 255, 0, 0.001);
+  pointer-events: all;
+}
+
+.hover-frame,
+.nav-hover,
+.row-selected,
+.selected-plate,
+.scan-line,
+.tab-light {
+  opacity: 0;
+  transition:
+    opacity 120ms ease,
+    stroke-width 120ms ease,
+    fill 120ms ease,
+    transform 120ms ease;
+}
+
+.hover-frame {
+  fill: rgba(223, 255, 0, 0.08);
+  stroke: var(--accent);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 5px rgba(223, 255, 0, 0.28));
+}
+
+.scan-line {
+  stroke: var(--accent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.interactive:hover .hover-frame,
+.interactive:focus-visible .hover-frame {
+  opacity: 1;
+}
+
+.interactive:hover .scan-line,
+.interactive:focus-visible .scan-line {
+  opacity: 0.86;
+}
+
+.interactive.is-pressed {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(1.5px) scale(0.993);
+}
+
+.interactive.is-pressed .hover-frame {
+  fill: rgba(11, 12, 12, 0.2);
+  opacity: 1;
+}
+
+.interactive:focus-visible .hover-frame,
+.interactive:focus-visible .nav-hover,
+.interactive:focus-visible .row-selected,
+.interactive:focus-visible .tab-shape,
+#sliderHandle:focus-visible {
+  filter:
+    drop-shadow(0 0 0 rgba(0, 0, 0, 0))
+    drop-shadow(0 0 7px rgba(223, 255, 0, 0.7));
+}
+
+.command-zone.secondary .hover-frame {
+  fill: rgba(25, 28, 28, 0.07);
+  stroke: #222626;
+  filter: none;
+}
+
+.command-zone.accent .hover-frame {
+  fill: rgba(255, 255, 255, 0.12);
+  stroke: #121414;
+  filter: drop-shadow(0 0 6px rgba(223, 255, 0, 0.42));
+}
+
+.value-mask {
+  fill: #171919;
+}
+
+.live-value {
+  fill: var(--white);
+  font: 800 21px/1 Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.resource-plus:hover .hover-frame,
+.resource-plus:focus-visible .hover-frame {
+  fill: rgba(255, 255, 255, 0.18);
+  stroke: #151616;
+  opacity: 1;
+  filter: drop-shadow(0 0 5px rgba(223, 255, 0, 0.42));
+}
+
+.resource-live.is-bumped .live-value {
+  fill: var(--accent);
+}
+
+.nav-hover {
+  fill: rgba(255, 255, 255, 0.055);
+  stroke: rgba(223, 255, 0, 0.44);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.nav-zone:hover .nav-hover,
+.nav-zone:focus-visible .nav-hover {
+  opacity: 1;
+}
+
+.selected-plate {
+  fill: var(--accent);
+}
+
+.nav-zone.is-selected .selected-plate {
+  opacity: 1;
+}
+
+.nav-zone.is-selected .nav-hover {
+  fill: rgba(223, 255, 0, 0.07);
+  opacity: 1;
+}
+
+.row-selected {
+  fill: rgba(223, 255, 0, 0.06);
+  stroke: rgba(223, 255, 0, 0.55);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.row-line {
+  fill: var(--accent);
+  opacity: 0;
+  transition: opacity 120ms ease, fill 120ms ease;
+}
+
+.list-row:hover .row-selected,
+.list-row:focus-visible .row-selected,
+.list-row.is-selected .row-selected {
+  opacity: 1;
+}
+
+.list-row.is-selected .row-line {
+  opacity: 1;
+}
+
+.list-row[data-row="02"].is-selected .row-line {
+  fill: var(--cyan);
+}
+
+.card-zone .hover-frame {
+  fill: rgba(223, 255, 0, 0.045);
+}
+
+.white-mask {
+  fill: #fff;
+  pointer-events: none;
+}
+
+.small-button {
+  fill: #202223;
+  stroke: #060707;
+  stroke-width: 2;
+  filter: drop-shadow(0 2px 1.4px rgba(0, 0, 0, 0.28));
+}
+
+.button-icon {
+  stroke: #ededed;
+  stroke-width: 3;
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.slider-button:hover .small-button,
+.slider-button:focus-visible .small-button {
+  fill: #2a2d2d;
+  stroke: var(--accent);
+}
+
+.slider-track {
+  fill: #222424;
+  stroke: #090a0a;
+  stroke-width: 2;
+}
+
+.slider-fill {
+  fill: var(--accent);
+  transition: width 120ms ease;
+}
+
+.slider-handle {
+  fill: #171919;
+  stroke: #050606;
+  stroke-width: 2;
+  cursor: grab;
+  filter: drop-shadow(0 2px 1.2px rgba(0, 0, 0, 0.32));
+}
+
+.slider-handle:hover,
+.slider-handle:focus-visible,
+.slider-control.is-dragging .slider-handle {
+  stroke: var(--accent);
+  fill: #202323;
+}
+
+.slider-control.is-dragging .slider-handle {
+  cursor: grabbing;
+}
+
+.slider-drag-zone {
+  fill: rgba(223, 255, 0, 0.001);
+  cursor: pointer;
+}
+
+.switch-shell {
+  fill: #1e2020;
+  stroke: #080909;
+  stroke-width: 2;
+  filter: drop-shadow(0 2px 1.4px rgba(0, 0, 0, 0.24));
+}
+
+.switch-off-fill {
+  fill: #2b2d2d;
+}
+
+.switch-on-fill {
+  fill: var(--accent);
+}
+
+.switch-label {
+  font: 800 22px/1 Arial, "Microsoft YaHei", sans-serif;
+  transition: fill 140ms ease, opacity 140ms ease;
+}
+
+.switch-label.off {
+  fill: #8d9090;
+}
+
+.switch-label.on {
+  fill: #0d0e0e;
+}
+
+.switch-blade {
+  stroke: #141515;
+  stroke-width: 5;
+  transition: transform 140ms ease, stroke 140ms ease;
+}
+
+.switch-control:hover .switch-shell,
+.switch-control:focus-visible .switch-shell {
+  stroke: var(--accent);
+}
+
+.switch-control:not(.is-on) .switch-off-fill {
+  fill: var(--accent);
+}
+
+.switch-control:not(.is-on) .switch-on-fill {
+  fill: #2b2d2d;
+}
+
+.switch-control:not(.is-on) .switch-label.off {
+  fill: #0d0e0e;
+}
+
+.switch-control:not(.is-on) .switch-label.on {
+  fill: #8d9090;
+}
+
+.switch-control:not(.is-on) .switch-blade {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateX(-121px);
+}
+
+.progress-shell {
+  fill: #191b1b;
+  stroke: #050606;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.32));
+}
+
+.progress-inner {
+  fill: none;
+  stroke: #343737;
+  stroke-width: 1;
+}
+
+.progress-cn {
+  fill: var(--white);
+  font: 800 16px/1 Arial, "Microsoft YaHei", sans-serif;
+}
+
+.progress-en {
+  fill: #838787;
+  font: 700 8px/1 Arial, sans-serif;
+  letter-spacing: 0.25px;
+}
+
+.progress-value {
+  fill: var(--white);
+  font: 800 21px/1 Arial, sans-serif;
+}
+
+.progress-track {
+  fill: #0c0d0d;
+}
+
+.progress-fill {
+  fill: var(--accent);
+  transition: d 180ms ease;
+}
+
+.micro-bars path {
+  stroke: rgba(215, 215, 215, 0.28);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.progress-control:hover .progress-shell,
+.progress-control:focus-visible .progress-shell {
+  stroke: var(--accent);
+}
+
+.tab-shape {
+  fill: #1b1d1d;
+  stroke: #050606;
+  stroke-width: 2.2;
+  transition: fill 140ms ease, stroke 140ms ease, filter 140ms ease;
+  filter: drop-shadow(0 2px 1.3px rgba(0, 0, 0, 0.28));
+}
+
+.tab-cn {
+  fill: #969999;
+  font: 800 22px/1 Arial, "Microsoft YaHei", sans-serif;
+  transition: fill 140ms ease;
+}
+
+.tab-en {
+  fill: #858888;
+  font: 700 8px/1 Arial, sans-serif;
+  letter-spacing: 0.25px;
+  transition: fill 140ms ease;
+}
+
+.tab:hover .tab-shape,
+.tab:focus-visible .tab-shape {
+  fill: #252828;
+  stroke: rgba(223, 255, 0, 0.72);
+}
+
+.tab.is-selected .tab-shape {
+  fill: var(--accent);
+  stroke: var(--accent-dim);
+}
+
+.tab.is-selected .tab-cn,
+.tab.is-selected .tab-en {
+  fill: #0c0d0d;
+}
+
+.tab.is-selected .tab-light {
+  opacity: 0.45;
+  stroke: #f5ff76;
+  stroke-width: 2;
+}
+
+.toast-group {
+  opacity: 0;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(7px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.toast-group.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.toast-icon-box {
+  fill: #262828;
+  stroke: #080909;
+  stroke-width: 2;
+}
+
+.toast-body {
+  fill: #1b1d1d;
+  stroke: #050606;
+  stroke-width: 2.5;
+}
+
+.toast-corner {
+  fill: var(--accent);
+}
+
+.toast-bell {
+  fill: var(--white);
+}
+
+.toast-title {
+  fill: var(--white);
+  font: 800 16px/1 Arial, "Microsoft YaHei", sans-serif;
+}
+
+.toast-subtitle {
+  fill: #8b8d8e;
+  font: 700 8px/1 Arial, sans-serif;
+  letter-spacing: 0.25px;
+}
+
+.toast-line {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.close-icon {
+  stroke: #bfc1c1;
+  stroke-width: 4;
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.toast-close:hover .close-icon,
+.toast-close:focus-visible .close-icon {
+  stroke: var(--white);
+}
+
+.toast-close:hover .hit-shape,
+.toast-close:focus-visible .hit-shape {
+  fill: rgba(255, 255, 255, 0.07);
+}
+
+@media (max-width: 760px) {
+  .page {
+    place-items: start center;
+    padding: 0;
+  }
+
+  .stage-shell {
+    width: 1672px;
+    max-width: none;
+    transform-origin: top left;
+  }
+
+  body {
+    overflow: auto;
+  }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UI Widget 3 Interactive</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="viewport" aria-label="Interactive UI widget board">
+      <section class="stage" aria-label="Endfield style interactive UI kit">
+        <img class="base-art" src="./redraw_v3.svg" alt="">
+
+        <button class="hotspot main-card" type="button" data-action="main" aria-label="主菜单按钮"></button>
+
+        <div class="switch-group" role="group" aria-label="区域切换">
+          <button class="hotspot switch-hit switch-a" type="button" data-area="A" aria-pressed="false" aria-label="区域A"></button>
+          <button class="hotspot switch-hit switch-b is-selected" type="button" data-area="B" aria-pressed="true" aria-label="区域B"></button>
+          <span class="state-sheen switch-sheen" aria-hidden="true"></span>
+        </div>
+
+        <div class="tab-group" role="tablist" aria-label="标签页">
+          <button class="hotspot tab-hit tab-overview" type="button" role="tab" data-tab="overview" aria-selected="false" aria-label="总览"></button>
+          <button class="hotspot tab-hit tab-data is-selected" type="button" role="tab" data-tab="data" aria-selected="true" aria-label="数据"></button>
+          <button class="hotspot tab-hit tab-record" type="button" role="tab" data-tab="record" aria-selected="false" aria-label="记录"></button>
+          <span class="tab-indicator" aria-hidden="true"></span>
+        </div>
+
+        <button class="hotspot list-item" type="button" data-action="open-modal" aria-label="列表项"></button>
+
+        <div class="progress-widget" aria-label="进度条">
+          <div class="progress-rail" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" aria-label="进度">
+            <span class="progress-fill" aria-hidden="true"></span>
+            <span class="progress-knob" aria-hidden="true"></span>
+          </div>
+          <output class="progress-value" aria-live="polite">72%</output>
+        </div>
+
+        <div class="option-group" role="group" aria-label="选项">
+          <button class="hotspot option-hit option-one is-selected" type="button" data-option="one" aria-pressed="true" aria-label="选项一"></button>
+          <button class="hotspot option-hit option-two" type="button" data-option="two" aria-pressed="false" aria-label="选项二"></button>
+          <button class="hotspot option-hit option-three is-selected" type="button" data-radio="three" aria-pressed="true" aria-label="选项三"></button>
+        </div>
+
+        <div class="modal-buttons" aria-label="弹出提示框按钮">
+          <button class="hotspot modal-btn modal-cancel" type="button" data-modal-action="cancel" aria-label="取消"></button>
+          <button class="hotspot modal-btn modal-confirm" type="button" data-modal-action="confirm" aria-label="确认"></button>
+        </div>
+
+        <button class="hotspot avatar-hit" type="button" data-action="avatar" aria-label="头像框"></button>
+        <button class="hotspot level-hit" type="button" data-action="level" aria-label="等级徽章"></button>
+
+        <div class="resource-group" aria-label="资源">
+          <button class="hotspot resource-hit resource-one" type="button" data-resource="one" aria-label="资源一增加"></button>
+          <button class="hotspot resource-hit resource-two" type="button" data-resource="two" aria-label="资源二增加"></button>
+          <button class="hotspot resource-hit resource-three" type="button" data-resource="three" aria-label="资源三增加"></button>
+          <span class="resource-flash" aria-hidden="true"></span>
+        </div>
+
+        <nav class="nav-group" aria-label="导航栏">
+          <button class="hotspot nav-hit nav-home is-selected" type="button" data-nav="home" aria-current="page" aria-label="首页"></button>
+          <button class="hotspot nav-hit nav-battle" type="button" data-nav="battle" aria-label="作战"></button>
+          <button class="hotspot nav-hit nav-member" type="button" data-nav="member" aria-label="成员"></button>
+          <button class="hotspot nav-hit nav-depot" type="button" data-nav="depot" aria-label="仓库"></button>
+          <span class="nav-indicator" aria-hidden="true"></span>
+        </nav>
+
+        <div class="live-modal" aria-hidden="true">
+          <div class="live-panel" role="dialog" aria-modal="true" aria-labelledby="live-title">
+            <div class="live-alert" aria-hidden="true">!</div>
+            <div>
+              <h2 id="live-title">系统提示</h2>
+              <p>SYSTEM PROMPT</p>
+              <strong>是否确认执行该操作?</strong>
+              <small>ARE YOU SURE TO EXECUTE THIS OPERATION?</small>
+            </div>
+            <div class="live-actions">
+              <button type="button" class="ghost" data-live-close>取消</button>
+              <button type="button" class="danger" data-live-confirm>确认</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toast" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
