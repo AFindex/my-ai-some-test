@@ -1,201 +1,364 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>UI Widget 7 Interaction Demo</title>
+  <title>UI Widget 7 Button State Comparison</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #101214;
-      --panel-width: min(92vw, 791px);
-      --glow-start: rgba(255, 119, 0, 0.72);
-      --glow-lineup: rgba(255, 255, 255, 0.38);
-      --glow-agent: rgba(185, 245, 0, 0.72);
+      --bg: #0d1014;
+      --panel: rgba(255, 255, 255, 0.055);
+      --panel-strong: rgba(255, 255, 255, 0.095);
+      --line: rgba(255, 255, 255, 0.13);
+      --text: rgba(255, 255, 255, 0.9);
+      --muted: rgba(255, 255, 255, 0.58);
+      --accent: #ff9a21;
+      --green: #b9f500;
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html,
     body {
-      min-height: 100vh;
       margin: 0;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
+      padding: 0;
+      overflow: visible;
+      background: var(--bg);
+    }
+
+    body {
+      min-width: 100vw;
+      padding: clamp(20px, 2.1vw, 54px);
+      color: var(--text);
+      font-family: Inter, Arial, "Microsoft YaHei", sans-serif;
       background:
-        radial-gradient(circle at 20% 16%, rgba(255, 115, 0, 0.18), transparent 30%),
-        radial-gradient(circle at 78% 76%, rgba(184, 245, 0, 0.13), transparent 32%),
-        linear-gradient(135deg, #191c1f 0%, var(--bg) 58%, #070809 100%);
-      font-family: Impact, "Arial Black", "Microsoft YaHei", sans-serif;
+        radial-gradient(circle at 16% 6%, rgba(255, 132, 0, 0.18), transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(185, 245, 0, 0.10), transparent 24%),
+        linear-gradient(135deg, #171b20 0%, #0d1014 46%, #07080a 100%);
     }
 
-    .stage {
-      width: var(--panel-width);
-      padding: clamp(18px, 4vw, 34px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 26px;
-      background: rgba(0, 0, 0, 0.28);
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45), inset 0 1px rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
+    .page {
+      width: min(2440px, calc(100vw - clamp(40px, 4.2vw, 108px)));
+      margin: 0 auto;
     }
 
-    .menu {
-      display: grid;
-      gap: clamp(14px, 2.6vw, 22px);
+    .hero {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: clamp(20px, 2vw, 34px);
+      padding-bottom: clamp(16px, 1.5vw, 26px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font: 900 clamp(34px, 2.25vw, 58px)/1 Impact, "Arial Black", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .subtitle,
+    .note {
       margin: 0;
-      padding: 0;
-      list-style: none;
+      color: var(--muted);
+      font-size: clamp(14px, 0.78vw, 19px);
+      line-height: 1.6;
     }
 
-    .menu-button {
-      position: relative;
-      display: block;
-      width: 100%;
-      padding: 0;
-      border: 0;
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      gap: 9px;
+      align-items: center;
+      justify-content: end;
+      white-space: nowrap;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: clamp(7px, 0.5vw, 12px) clamp(11px, 0.72vw, 18px);
+      background: rgba(0, 0, 0, 0.22);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: clamp(12px, 0.64vw, 16px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 12px;
+      margin: 0 0 clamp(18px, 1.4vw, 28px);
+      padding: 8px;
+      width: max-content;
+      max-width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.24);
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .tab-button {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: clamp(10px, 0.65vw, 16px) clamp(18px, 1.2vw, 30px);
       background: transparent;
+      color: rgba(255, 255, 255, 0.62);
       cursor: pointer;
-      transform: translateZ(0);
-      transition: transform 180ms ease, filter 180ms ease;
-      outline: none;
-      -webkit-tap-highlight-color: transparent;
+      font: 900 clamp(13px, 0.75vw, 18px)/1 Arial, "Microsoft YaHei", sans-serif;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
     }
 
-    .menu-button img {
+    .tab-button:hover,
+    .tab-button:focus-visible {
+      color: #fff;
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .tab-button.is-active {
+      border-color: rgba(255, 154, 33, 0.52);
+      background: linear-gradient(180deg, rgba(255, 154, 33, 0.28), rgba(255, 154, 33, 0.10));
+      color: #fff;
+      box-shadow: 0 0 22px rgba(255, 154, 33, 0.18), inset 0 1px rgba(255, 255, 255, 0.16);
+    }
+
+    .view-panel[hidden] {
+      display: none;
+    }
+
+    .matrix {
+      display: grid;
+      gap: clamp(18px, 1.6vw, 32px);
+    }
+
+    .button-row {
+      display: grid;
+      grid-template-columns: clamp(128px, 7vw, 178px) repeat(4, minmax(0, 1fr));
+      gap: clamp(14px, 1.05vw, 26px);
+      align-items: stretch;
+      padding: clamp(14px, 1.05vw, 26px);
+      border: 1px solid var(--line);
+      border-radius: clamp(22px, 1.35vw, 34px);
+      background: linear-gradient(180deg, var(--panel-strong), var(--panel));
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.32), inset 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .row-label {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: clamp(132px, 8vw, 198px);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding-right: 10px;
+      text-transform: uppercase;
+    }
+
+    .row-label strong {
+      color: #fff;
+      font: 900 clamp(24px, 1.55vw, 40px)/1 Impact, "Arial Black", sans-serif;
+      letter-spacing: 0.08em;
+    }
+
+    .row-label span {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: clamp(12px, 0.65vw, 16px);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .state-card {
+      position: relative;
+      overflow: visible;
+      min-height: clamp(154px, 9.2vw, 232px);
+      padding: clamp(34px, 1.9vw, 48px) clamp(12px, 0.8vw, 20px) clamp(14px, 0.9vw, 24px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: clamp(16px, 1vw, 26px);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025)),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.026) 0 1px, transparent 1px 10px);
+    }
+
+    .state-card::before {
+      content: attr(data-state);
+      position: absolute;
+      left: clamp(12px, 0.85vw, 22px);
+      top: clamp(9px, 0.65vw, 16px);
+      color: rgba(255, 255, 255, 0.66);
+      font-size: clamp(11px, 0.62vw, 15px);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .state-card.default::before { color: rgba(255, 255, 255, 0.68); }
+    .state-card.hover::before { color: var(--accent); }
+    .state-card.pressed::before { color: #fff; }
+    .state-card.disabled::before { color: rgba(255, 255, 255, 0.38); }
+
+    .state-card img {
       display: block;
       width: 100%;
       height: auto;
-      user-select: none;
-      pointer-events: none;
-      transition: transform 180ms ease, opacity 180ms ease;
+      filter: drop-shadow(0 11px 18px rgba(0, 0, 0, 0.42));
     }
 
-    .menu-button::before,
-    .menu-button::after {
-      content: "";
-      position: absolute;
-      inset: 4% 3.8%;
-      clip-path: polygon(4% 0, 98% 0, 100% 11%, 100% 51%, 95% 51%, 90% 100%, 2% 100%, 0 89%, 0 20%);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 180ms ease, transform 180ms ease;
+    .source-note {
+      margin-top: clamp(18px, 1.4vw, 30px);
+      padding: clamp(13px, 0.9vw, 22px) clamp(16px, 1.1vw, 28px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.22);
+      color: rgba(255, 255, 255, 0.62);
+      font-size: clamp(12px, 0.68vw, 16px);
+      line-height: 1.6;
     }
 
-    .menu-button::before {
-      border-radius: 8px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
-      transform: translateX(-36%);
-      mix-blend-mode: screen;
+    .original-panel {
+      padding: clamp(18px, 1.2vw, 30px);
+      border: 1px solid var(--line);
+      border-radius: clamp(22px, 1.35vw, 34px);
+      background:
+        linear-gradient(180deg, var(--panel-strong), var(--panel)),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 12px);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.32), inset 0 1px rgba(255, 255, 255, 0.06);
     }
 
-    .menu-button::after {
-      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.72), 0 0 28px var(--button-glow);
-      filter: blur(0.2px);
+    .original-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: clamp(14px, 1vw, 24px);
     }
 
-    .menu-button:hover,
-    .menu-button:focus-visible {
-      transform: translateX(8px) scale(1.018);
-      filter: drop-shadow(0 0 14px var(--button-glow));
-    }
-
-    .menu-button:hover::before,
-    .menu-button:focus-visible::before {
-      opacity: 0.7;
-      transform: translateX(36%);
-    }
-
-    .menu-button:hover::after,
-    .menu-button:focus-visible::after {
-      opacity: 1;
-    }
-
-    .menu-button:active,
-    .menu-button.is-active {
-      transform: translateX(14px) scale(0.985);
-      filter: brightness(1.2) contrast(1.08) drop-shadow(0 0 22px var(--button-glow));
-    }
-
-    .menu-button:active img,
-    .menu-button.is-active img {
-      transform: translateX(5px);
-    }
-
-    .menu-button.is-active::after {
-      opacity: 1;
-      box-shadow: inset 0 0 0 4px #fff, 0 0 36px var(--button-glow);
-    }
-
-    .menu-button[data-kind="start"] { --button-glow: var(--glow-start); }
-    .menu-button[data-kind="lineup"] { --button-glow: var(--glow-lineup); }
-    .menu-button[data-kind="agent"] { --button-glow: var(--glow-agent); }
-
-    .status {
-      min-height: 28px;
-      margin-top: 18px;
-      color: rgba(255, 255, 255, 0.82);
-      font: 700 16px/1.4 Arial, "Microsoft YaHei", sans-serif;
-      letter-spacing: 0.05em;
-      text-align: center;
+    .original-header strong {
+      font: 900 clamp(22px, 1.5vw, 38px)/1 Impact, "Arial Black", sans-serif;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .menu-button,
-      .menu-button img,
-      .menu-button::before,
-      .menu-button::after {
-        transition: none;
-      }
+    .original-header span {
+      color: var(--muted);
+      font-size: clamp(12px, 0.68vw, 16px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .original-image-wrap {
+      overflow: visible;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: clamp(18px, 1.1vw, 28px);
+      background: rgba(0, 0, 0, 0.34);
+      padding: clamp(12px, 0.8vw, 20px);
+    }
+
+    .original-image-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: clamp(10px, 0.65vw, 18px);
+      box-shadow: 0 16px 46px rgba(0, 0, 0, 0.46);
+    }
+
+    code {
+      color: rgba(255, 210, 156, 0.94);
+      font-family: "Cascadia Mono", Consolas, monospace;
     }
   </style>
 </head>
 <body>
-  <main class="stage" aria-label="菜单交互演示">
-    <ul class="menu">
-      <li>
-        <button class="menu-button" data-kind="start" data-label="战斗开始" type="button" aria-pressed="false">
-          <img src="panel_start.svg" alt="战斗开始 - START" draggable="false" />
-        </button>
-      </li>
-      <li>
-        <button class="menu-button" data-kind="lineup" data-label="编队配置" type="button" aria-pressed="false">
-          <img src="panel_lineup.svg" alt="编队配置 - LINEUP" draggable="false" />
-        </button>
-      </li>
-      <li>
-        <button class="menu-button" data-kind="agent" data-label="代理人培养" type="button" aria-pressed="false">
-          <img src="panel_agent.svg" alt="代理人培养 - AGENT" draggable="false" />
-        </button>
-      </li>
-    </ul>
-    <div class="status" aria-live="polite">悬停、点击或用 Tab / Enter 体验交互态</div>
+  <main class="page" aria-label="Widget 7 按钮状态对比">
+    <header class="hero">
+      <div>
+        <h1>Widget 7 Button States</h1>
+        <p class="subtitle">每个按钮按行展示，列为已绘制好的交互态 SVG，方便逐项对比默认、悬停、按下和禁用效果。</p>
+      </div>
+      <div class="legend" aria-label="状态图例">
+        <span class="pill">Default</span>
+        <span class="pill">Hover</span>
+        <span class="pill">Pressed</span>
+        <span class="pill">Disabled</span>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="对比视图切换">
+      <button class="tab-button is-active" type="button" data-target="states-view" aria-controls="states-view" aria-selected="true">SVG States</button>
+      <button class="tab-button" type="button" data-target="original-view" aria-controls="original-view" aria-selected="false">Original PNG</button>
+    </nav>
+
+    <section id="states-view" class="view-panel matrix">
+      <article class="button-row" aria-label="Start button states">
+        <div class="row-label"><strong>Start</strong><span>button 01</span></div>
+        <figure class="state-card default" data-state="default"><img src="states/default/start.svg" alt="Start default state" /></figure>
+        <figure class="state-card hover" data-state="hover"><img src="states/hover/start.svg" alt="Start hover state" /></figure>
+        <figure class="state-card pressed" data-state="pressed"><img src="states/pressed/start.svg" alt="Start pressed state" /></figure>
+        <figure class="state-card disabled" data-state="disabled"><img src="states/disabled/start.svg" alt="Start disabled state" /></figure>
+      </article>
+
+      <article class="button-row" aria-label="Lineup button states">
+        <div class="row-label"><strong>Lineup</strong><span>button 02</span></div>
+        <figure class="state-card default" data-state="default"><img src="states/default/lineup.svg" alt="Lineup default state" /></figure>
+        <figure class="state-card hover" data-state="hover"><img src="states/hover/lineup.svg" alt="Lineup hover state" /></figure>
+        <figure class="state-card pressed" data-state="pressed"><img src="states/pressed/lineup.svg" alt="Lineup pressed state" /></figure>
+        <figure class="state-card disabled" data-state="disabled"><img src="states/disabled/lineup.svg" alt="Lineup disabled state" /></figure>
+      </article>
+
+      <article class="button-row" aria-label="Agent button states">
+        <div class="row-label"><strong>Agent</strong><span>button 03</span></div>
+        <figure class="state-card default" data-state="default"><img src="states/default/agent.svg" alt="Agent default state" /></figure>
+        <figure class="state-card hover" data-state="hover"><img src="states/hover/agent.svg" alt="Agent hover state" /></figure>
+        <figure class="state-card pressed" data-state="pressed"><img src="states/pressed/agent.svg" alt="Agent pressed state" /></figure>
+        <figure class="state-card disabled" data-state="disabled"><img src="states/disabled/agent.svg" alt="Agent disabled state" /></figure>
+      </article>
+    </section>
+
+      <p class="source-note">
+        SVG source: <code>states/{default,hover,pressed,disabled}/{start,lineup,agent}.svg</code>. Each asset is rendered as a standalone image with no fixed-height clipping container.
+      </p>
+    </section>
+
+    <section id="original-view" class="view-panel original-panel" hidden>
+      <div class="original-header">
+        <strong>Original Interaction PNG</strong>
+        <span>src_interact.png · 1536 × 1024</span>
+      </div>
+      <div class="original-image-wrap">
+        <img src="src_interact.png" alt="原始交互态 PNG 参考图" />
+      </div>
+      <p class="source-note">
+        PNG source: <code>src_interact.png</code>. This view shows the original interaction-state reference image at full panel width for direct comparison.
+      </p>
+    </section>
   </main>
 
   <script>
-    const buttons = document.querySelectorAll('.menu-button');
-    const status = document.querySelector('.status');
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const panels = document.querySelectorAll('.view-panel');
 
-    function setActiveButton(activeButton) {
-      buttons.forEach((button) => {
-        const isActive = button === activeButton;
-        button.classList.toggle('is-active', isActive);
-        button.setAttribute('aria-pressed', String(isActive));
-      });
-      status.textContent = `已选择：${activeButton.dataset.label}`;
-    }
+    tabButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const targetId = button.dataset.target;
 
-    buttons.forEach((button) => {
-      button.addEventListener('click', () => setActiveButton(button));
-      button.addEventListener('mouseenter', () => {
-        status.textContent = `准备：${button.dataset.label}`;
-      });
-      button.addEventListener('mouseleave', () => {
-        const activeButton = document.querySelector('.menu-button.is-active');
-        status.textContent = activeButton ? `已选择：${activeButton.dataset.label}` : '悬停、点击或用 Tab / Enter 体验交互态';
+        tabButtons.forEach((tab) => {
+          const isActive = tab === button;
+          tab.classList.toggle('is-active', isActive);
+          tab.setAttribute('aria-selected', String(isActive));
+        });
+
+        panels.forEach((panel) => {
+          panel.hidden = panel.id !== targetId;
+        });
       });
     });
   </script>

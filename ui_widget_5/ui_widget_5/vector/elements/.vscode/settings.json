@@ -1,0 +1,13 @@
+{
+    "workbench.colorCustomizations": {
+        "peekViewEditor.background": "#01041a",
+        "peekViewResult.background": "#054c8a",
+        "peekView.border": "#04fafa",
+        "activityBar.background": "#3D2A0E",
+        "titleBar.activeBackground": "#553B13",
+        "titleBar.activeForeground": "#FDF9F4",
+        "titleBar.inactiveBackground": "#3D2A0E",
+        "titleBar.inactiveForeground": "#FDF9F4"
+    },
+    "peacock.color": "#e530c9"
+}

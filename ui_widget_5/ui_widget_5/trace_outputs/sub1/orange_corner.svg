@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generator: visioncortex VTracer 0.6.5 -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="33" height="21">
+<path d="M0 0 C10.89 0 21.78 0 33 0 C33 6.93 33 13.86 33 21 C22.11 21 11.22 21 0 21 C0 14.07 0 7.14 0 0 Z " fill="#FDFDFD" transform="translate(0,0)"/>
+<path d="M0 0 C0.95 0.04 1.9 0.08 2.88 0.12 C1.72 2.59 0.83 4.17 -1.12 6.12 C-4.25 6.25 -4.25 6.25 -7.12 6.12 C-4.35 0.17 -4.35 0.17 0 0 Z " fill="#252525" transform="translate(16.125,4.875)"/>
+</svg>
