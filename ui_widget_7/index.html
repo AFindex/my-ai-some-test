@@ -1,0 +1,203 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UI Widget 7 Interaction Demo</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101214;
+      --panel-width: min(92vw, 791px);
+      --glow-start: rgba(255, 119, 0, 0.72);
+      --glow-lineup: rgba(255, 255, 255, 0.38);
+      --glow-agent: rgba(185, 245, 0, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 16%, rgba(255, 115, 0, 0.18), transparent 30%),
+        radial-gradient(circle at 78% 76%, rgba(184, 245, 0, 0.13), transparent 32%),
+        linear-gradient(135deg, #191c1f 0%, var(--bg) 58%, #070809 100%);
+      font-family: Impact, "Arial Black", "Microsoft YaHei", sans-serif;
+    }
+
+    .stage {
+      width: var(--panel-width);
+      padding: clamp(18px, 4vw, 34px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 26px;
+      background: rgba(0, 0, 0, 0.28);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45), inset 0 1px rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .menu {
+      display: grid;
+      gap: clamp(14px, 2.6vw, 22px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .menu-button {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      transform: translateZ(0);
+      transition: transform 180ms ease, filter 180ms ease;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .menu-button img {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      pointer-events: none;
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .menu-button::before,
+    .menu-button::after {
+      content: "";
+      position: absolute;
+      inset: 4% 3.8%;
+      clip-path: polygon(4% 0, 98% 0, 100% 11%, 100% 51%, 95% 51%, 90% 100%, 2% 100%, 0 89%, 0 20%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .menu-button::before {
+      border-radius: 8px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: translateX(-36%);
+      mix-blend-mode: screen;
+    }
+
+    .menu-button::after {
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.72), 0 0 28px var(--button-glow);
+      filter: blur(0.2px);
+    }
+
+    .menu-button:hover,
+    .menu-button:focus-visible {
+      transform: translateX(8px) scale(1.018);
+      filter: drop-shadow(0 0 14px var(--button-glow));
+    }
+
+    .menu-button:hover::before,
+    .menu-button:focus-visible::before {
+      opacity: 0.7;
+      transform: translateX(36%);
+    }
+
+    .menu-button:hover::after,
+    .menu-button:focus-visible::after {
+      opacity: 1;
+    }
+
+    .menu-button:active,
+    .menu-button.is-active {
+      transform: translateX(14px) scale(0.985);
+      filter: brightness(1.2) contrast(1.08) drop-shadow(0 0 22px var(--button-glow));
+    }
+
+    .menu-button:active img,
+    .menu-button.is-active img {
+      transform: translateX(5px);
+    }
+
+    .menu-button.is-active::after {
+      opacity: 1;
+      box-shadow: inset 0 0 0 4px #fff, 0 0 36px var(--button-glow);
+    }
+
+    .menu-button[data-kind="start"] { --button-glow: var(--glow-start); }
+    .menu-button[data-kind="lineup"] { --button-glow: var(--glow-lineup); }
+    .menu-button[data-kind="agent"] { --button-glow: var(--glow-agent); }
+
+    .status {
+      min-height: 28px;
+      margin-top: 18px;
+      color: rgba(255, 255, 255, 0.82);
+      font: 700 16px/1.4 Arial, "Microsoft YaHei", sans-serif;
+      letter-spacing: 0.05em;
+      text-align: center;
+      text-transform: uppercase;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .menu-button,
+      .menu-button img,
+      .menu-button::before,
+      .menu-button::after {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="菜单交互演示">
+    <ul class="menu">
+      <li>
+        <button class="menu-button" data-kind="start" data-label="战斗开始" type="button" aria-pressed="false">
+          <img src="panel_start.svg" alt="战斗开始 - START" draggable="false" />
+        </button>
+      </li>
+      <li>
+        <button class="menu-button" data-kind="lineup" data-label="编队配置" type="button" aria-pressed="false">
+          <img src="panel_lineup.svg" alt="编队配置 - LINEUP" draggable="false" />
+        </button>
+      </li>
+      <li>
+        <button class="menu-button" data-kind="agent" data-label="代理人培养" type="button" aria-pressed="false">
+          <img src="panel_agent.svg" alt="代理人培养 - AGENT" draggable="false" />
+        </button>
+      </li>
+    </ul>
+    <div class="status" aria-live="polite">悬停、点击或用 Tab / Enter 体验交互态</div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.menu-button');
+    const status = document.querySelector('.status');
+
+    function setActiveButton(activeButton) {
+      buttons.forEach((button) => {
+        const isActive = button === activeButton;
+        button.classList.toggle('is-active', isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+      });
+      status.textContent = `已选择：${activeButton.dataset.label}`;
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => setActiveButton(button));
+      button.addEventListener('mouseenter', () => {
+        status.textContent = `准备：${button.dataset.label}`;
+      });
+      button.addEventListener('mouseleave', () => {
+        const activeButton = document.querySelector('.menu-button.is-active');
+        status.textContent = activeButton ? `已选择：${activeButton.dataset.label}` : '悬停、点击或用 Tab / Enter 体验交互态';
+      });
+    });
+  </script>
+</body>
+</html>

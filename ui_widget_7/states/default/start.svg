@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="831" height="214" viewBox="-20 -20 831 214">
+  <defs>
+    <clipPath id="start-default-clip"><path d="M64 25H744L758 40V112H681L639 169H48L33 154V55Z"/></clipPath>
+    <linearGradient id="fill-start-default" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ff6b00"/><stop offset=".48" stop-color="#ff8a00"/><stop offset="1" stop-color="#ff5f00"/></linearGradient>
+    <filter id="normalFilter-start-default" x="-8%" y="-20%" width="116%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="1.2" flood-color="#000" flood-opacity=".7"/></filter>
+    <filter id="pressedFilter-start-default" x="-8%" y="-20%" width="116%" height="140%"><feComponentTransfer><feFuncR type="linear" slope="1.0"/><feFuncG type="linear" slope="1.0"/><feFuncB type="linear" slope="1.0"/></feComponentTransfer><feDropShadow dx="0" dy="1" stdDeviation=".7" flood-color="#000" flood-opacity=".9"/></filter>
+    <filter id="disabledFilter-start-default" x="-8%" y="-20%" width="116%" height="140%"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".72"/><feFuncG type="linear" slope=".72"/><feFuncB type="linear" slope=".72"/></feComponentTransfer><feDropShadow dx="0" dy="1" stdDeviation=".8" flood-color="#000" flood-opacity=".55"/></filter>
+    <filter id="glow-start-default" x="-12%" y="-28%" width="124%" height="156%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="textShadow-start-default" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="3" dy="4" stdDeviation="0" flood-color="#777" flood-opacity=".75"/></filter>
+  </defs>
+  <path d="M64 25H744L758 40V112H681L639 169H48L33 154V55Z" fill="#ff8a00" opacity="0.0" filter="url(#glow-start-default)" display="none"/>
+  <g transform="translate(0 0)" filter="url(#normalFilter-start-default)">
+    <path d="M64 25H744L758 40V112H681L639 169H48L33 154V55Z" fill="url(#fill-start-default)" stroke="#050505" stroke-width="4" stroke-linejoin="round"/>
+    <g clip-path="url(#start-default-clip)">
+      <circle cx="126" cy="98" r="72" fill="#ffb000" opacity=".28"/>
+      <g fill="#e65600" opacity=".22">
+        <path d="M222 58 505 47 491 69 218 83Z"/><path d="M263 83H608L638 117 555 138 218 145Z" opacity=".8"/>
+        <path d="M650 47 704 34 747 34 720 69 646 69 626 76Z"/><path d="M675 86 742 88 714 126 626 128Z" opacity=".8"/>
+        <path d="M513 33H635L612 66H501Z" opacity=".55"/>
+      </g>
+      <path d="M57 36 76 36 57 56 43 56Z" fill="#ffb000" opacity=".45"/>
+    </g>
+    <path d="M681 112H758L721 169H639Z" fill="#050505" opacity="1"/>
+    
+    
+    
+  </g>
+  
+  <g transform="translate(0 0)" fill="#050505">
+    <path d="M121 63 143 98 130 98 122 85 109 108 98 92 113 66Z"/>
+    <path d="M105 92 90 118 121 118 115 108 105 108 111 97Z"/>
+    <path d="M130 100 146 128 113 128 119 117 132 117 126 105Z"/>
+    <path d="M90 96 79 119 102 119 109 130 88 130 80 126 82 118Z"/>
+  </g>
+  <g transform="translate(286 61) skewX(-8)" fill="#050505" font-family="Arial Black, Impact, 'Microsoft YaHei', sans-serif" font-weight="900" >
+    <text x="0" y="45" font-size="45">战斗开始</text>
+    <text x="45" y="81" font-size="24" letter-spacing="1">- START -</text>
+  </g>
+  
+  <g transform="translate(0 0)" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M699 128 710 140 699 153"/>
+  </g>
+</svg>

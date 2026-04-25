@@ -1,0 +1,86 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="791" height="540" viewBox="0 0 791 540">
+  <defs>
+    <filter id="shadow" x="-3%" y="-8%" width="106%" height="116%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.15" flood-color="#000" flood-opacity=".62"/>
+    </filter>
+    <filter id="midTextShadow" x="-10%" y="-10%" width="120%" height="140%">
+      <feDropShadow dx="3" dy="4" stdDeviation="0" flood-color="#7f7f7f" flood-opacity=".85"/>
+    </filter>
+    <linearGradient id="orangeGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ff7900"/><stop offset=".47" stop-color="#ff6d00"/><stop offset="1" stop-color="#ff5e00"/></linearGradient>
+    <linearGradient id="blackGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#17191a"/><stop offset=".58" stop-color="#111314"/><stop offset="1" stop-color="#090909"/></linearGradient>
+    <linearGradient id="limeGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#b7f400"/><stop offset=".52" stop-color="#b7ef00"/><stop offset="1" stop-color="#afe900"/></linearGradient>
+    <clipPath id="topClip"><path d="M64 25H744L758 40V112H681L639 169H48L33 154V55Z"/></clipPath>
+    <clipPath id="midClip"><path d="M64 197H744L759 212V286H681L639 344H49L33 329V229Z"/></clipPath>
+    <clipPath id="botClip"><path d="M64 371H744L758 386V459H681L639 516H48L33 501V402Z"/></clipPath>
+    <g id="triLogo" fill="currentColor">
+      <path d="M121 63 143 98 130 98 122 85 109 108 98 92 113 66Z"/>
+      <path d="M105 92 90 118 121 118 115 108 105 108 111 97Z"/>
+      <path d="M130 100 146 128 113 128 119 117 132 117 126 105Z"/>
+      <path d="M90 96 79 119 102 119 109 130 88 130 80 126 82 118Z"/>
+    </g>
+    <g id="chev" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"><path d="M699 128 710 140 699 153"/></g>
+  </defs>
+  <rect width="791" height="540" fill="#fff"/>
+
+  <g id="top-panel" filter="url(#shadow)">
+    <path d="M64 25H744L758 40V112H681L639 169H48L33 154V55Z" fill="url(#orangeGrad)" stroke="#050505" stroke-width="4" stroke-linejoin="round"/>
+    <g clip-path="url(#topClip)">
+      <circle cx="126" cy="98" r="72" fill="#ffbd29" opacity=".34"/>
+      <g fill="#e65600" opacity=".23">
+        <path d="M222 58 505 47 491 69 218 83Z"/>
+        <path d="M263 83H608L638 117 555 138 218 145Z" opacity=".8"/>
+        <path d="M650 47 704 34 747 34 720 69 646 69 626 76Z"/>
+        <path d="M675 86 742 88 714 126 626 128Z" opacity=".8"/>
+        <path d="M513 33H635L612 66H501Z" opacity=".55"/>
+      </g>
+      <path d="M57 36 76 36 57 56 43 56Z" fill="#ffb100" opacity=".78"/>
+      <path d="M50 73 60 62" stroke="#ffc018" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+    </g>
+    <path d="M681 112H758L721 169H639Z" fill="#050505"/>
+    <use href="#chev"/>
+  </g>
+  <use href="#triLogo" x="0" y="0" color="#050505"/>
+  <g transform="translate(286 61) skewX(-8)" fill="#050505" font-family="Arial Black, Impact, 'Microsoft YaHei', sans-serif" font-weight="900">
+    <text x="0" y="45" font-size="45">战斗开始</text><text x="45" y="81" font-size="24" letter-spacing="1">- START -</text>
+  </g>
+
+  <g id="middle-panel" filter="url(#shadow)">
+    <path d="M64 197H744L759 212V286H681L639 344H49L33 329V229Z" fill="url(#blackGrad)" stroke="#050505" stroke-width="4" stroke-linejoin="round"/>
+    <g clip-path="url(#midClip)">
+      <path d="M66 221H159Q201 255 184 307H64Z" fill="#2e3031" opacity=".22"/>
+      <path d="M286 262H539" stroke="#363738" stroke-width="2" opacity=".28"/>
+      <path d="M124 219Q204 223 195 292" stroke="#525657" stroke-width="3" fill="none" opacity=".18"/>
+      <path d="M590 319 585 328M600 319 595 328M610 319 605 328M620 319 615 328" stroke="#818181" stroke-width="3" stroke-linecap="square" opacity=".5"/>
+    </g>
+    <path d="M681 286H759L721 344H639Z" fill="#050505"/>
+    <path d="M701 304V330M688 317H714" stroke="#fff" stroke-width="7" stroke-linecap="square"/>
+  </g>
+  <g transform="translate(78 233)" fill="#858585" opacity=".95">
+    <circle cx="45" cy="18" r="17"/><circle cx="22" cy="25" r="13" opacity=".82"/><circle cx="69" cy="25" r="13" opacity=".82"/>
+    <path d="M18 70C18 48 31 38 45 38S72 48 72 70Z"/><path d="M2 67C2 50 13 42 25 42 19 50 15 58 15 70H2Z" opacity=".82"/><path d="M88 67C88 50 77 42 65 42 71 50 75 58 75 70H88Z" opacity=".82"/>
+    <path d="M18 70H72" stroke="#222" stroke-width="3" opacity=".25"/>
+  </g>
+  <g transform="translate(286 234) skewX(-9)" fill="#fff" font-family="Arial Black, Impact, 'Microsoft YaHei', sans-serif" font-weight="900" filter="url(#midTextShadow)">
+    <text x="0" y="45" font-size="45">编队配置</text><text x="39" y="84" font-size="24" letter-spacing="1">- LINEUP -</text>
+  </g>
+
+  <g id="bottom-panel" filter="url(#shadow)">
+    <path d="M64 371H744L758 386V459H681L639 516H48L33 501V402Z" fill="url(#limeGrad)" stroke="#050505" stroke-width="4" stroke-linejoin="round"/>
+    <g clip-path="url(#botClip)">
+      <circle cx="124" cy="443" r="72" fill="#d8ff27" opacity=".23"/>
+      <g fill="#94da00" opacity=".2">
+        <path d="M201 382 513 381 495 414 232 421Z" opacity=".7"/>
+        <path d="M645 390 727 390 707 419 625 419Z"/>
+        <path d="M674 427H750L713 469H619Z" opacity=".8"/>
+        <path d="M497 388H618L600 421H483Z" opacity=".55"/>
+      </g>
+      <path d="M46 394 55 383" stroke="#405600" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+    </g>
+    <path d="M681 459H758L721 516H639Z" fill="#050505"/>
+    <use href="#chev" transform="translate(0 347)"/>
+  </g>
+  <use href="#triLogo" transform="translate(0 346)" color="#050505"/>
+  <g transform="translate(258 409) skewX(-8)" fill="#050505" font-family="Arial Black, Impact, 'Microsoft YaHei', sans-serif" font-weight="900">
+    <text x="0" y="45" font-size="45">代理人培养</text><text x="72" y="83" font-size="24" letter-spacing="1">- AGENT -</text>
+  </g>
+</svg>
